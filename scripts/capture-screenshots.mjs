@@ -86,11 +86,15 @@ const shots = [
   },
 ];
 
-const browser = await puppeteer.launch({ headless: true, defaultViewport: { width: 1100, height: 900 } });
+const browser = await puppeteer.launch({
+  headless: true,
+  defaultViewport: { width: 1100, height: 900 },
+  args: ["--disable-gpu", "--no-sandbox"],
+});
 const page = await browser.newPage();
 
 for (const shot of shots) {
-  await page.goto(`${baseUrl}${shot.path}`, { waitUntil: "networkidle0", timeout: 30_000 });
+  await page.goto(`${baseUrl}${shot.path}`, { waitUntil: "load", timeout: 90_000 });
   await page.waitForFunction(shot.ready, { timeout: 20_000 });
   if (shot.scroll) {
     await page.evaluate(shot.scroll);

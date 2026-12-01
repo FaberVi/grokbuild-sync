@@ -17,6 +17,7 @@ import {
   type DashboardUiPreferences,
 } from "./dashboard-ui-state";
 import { normalizeUsageDuration, resolveConfiguredUsageDuration, syncUsageDurationToSettings } from "./duration-options";
+import { readGrokbuildSetting } from "./extension-settings";
 import type { UsageDuration } from "./model-breakdown";
 import type { DashboardState, UsageFilter } from "./dashboard-state";
 import type { UpdateUsageOptions } from "./extension-refresh";
@@ -49,7 +50,7 @@ export function isSafeConversationId(id: string): boolean {
   return /^[0-9a-fA-F-]+$/.test(trimmed);
 }
 
-export const OPEN_DASHBOARD_COMMAND = "cursor-usage.openDashboard";
+export const OPEN_DASHBOARD_COMMAND = "grokbuild-sync.openDashboard";
 
 export class DashboardPanel {
   static currentPanel: DashboardPanel | undefined;
@@ -70,8 +71,8 @@ export class DashboardPanel {
   }
 
     const panel = vscode.window.createWebviewPanel(
-      "cursorUsageDashboard",
-      "Cursor Usage",
+      "grokbuildSyncDashboard",
+      "GrokBuild-Sync",
       vscode.ViewColumn.Active,
       {
         enableScripts: true,
@@ -141,7 +142,7 @@ export class DashboardPanel {
           const hasBillingCycle = Boolean(state?.resetsAt);
           const prefs = loadDashboardUiPreferences(this.context);
           const cfgRange = resolveConfiguredUsageDuration(
-            vscode.workspace.getConfiguration("cursorUsage").get("usageDuration"),
+            readGrokbuildSetting("usageDuration", "billingCycle"),
             hasBillingCycle,
           );
           const mergedPrefs = {

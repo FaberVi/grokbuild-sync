@@ -75,7 +75,7 @@ mock.module("../src/dashboard-panel", () => ({
     },
     getDashboardEventFilter: () => null,
   },
-  OPEN_DASHBOARD_COMMAND: "cursor-usage.openDashboard",
+  OPEN_DASHBOARD_COMMAND: "grokbuild-sync.openDashboard",
 }));
 
 mock.module("../src/conversation-titles", () => ({
@@ -243,7 +243,7 @@ function installFetchMock(): void {
 }
 
 describe("updateUsage force refresh", () => {
-  let updateUsage: (opts?: { force?: boolean }) => Promise<void>;
+  let updateUsage: (opts?: { force?: boolean; scope?: "summary" | "full" }) => Promise<void>;
   let getDashboardState: () => import("../src/dashboard-state").DashboardState;
   let initExtensionRefresh: (
     context: vscode.ExtensionContext,
@@ -404,6 +404,19 @@ describe("updateUsage force refresh", () => {
     }
     expect(syncEventsFromApiCalls).toBe(1);
     expect(usageEventsHttpCalls).toBeGreaterThanOrEqual(2);
+  });
+
+  it("paints status-bar percentages without fetching events on a summary refresh", async () => {
+    await updateUsage({ scope: "summary" });
+    const { waitForBackgroundEventSyncIdle } = await import("../src/usage-refresh-fetch");
+    await waitForBackgroundEventSyncIdle();
+    expect(fetchUsageDataCalls).toBe(1);
+    expect(usageEventsHttpCalls).toBe(0);
+    expect(upsertEventsCalls).toBe(0);
+    expect(syncEventsFromApiCalls).toBe(0);
+    expect(statusBarItem.text.includes("$(pulse)")).toBeTrue();
+    expect(statusBarItem.text.includes("$(loading~spin)")).toBeFalse();
+    expect(postLoadingState).toBe(false);
   });
 
   it("uses upsert on automatic refresh with a short event fetch", async () => {

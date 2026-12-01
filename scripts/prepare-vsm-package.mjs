@@ -13,7 +13,7 @@ const packageJson = JSON.parse(
 
 const vsmPackageJson = {
   ...packageJson,
-  name: "cursor-usage-auto",
+  name: "grokbuild-sync-auto",
 };
 
 const filesToCopy = [

@@ -1,6 +1,6 @@
 {
   "sourceUrl": "https://cursor.com/docs/models-and-pricing",
-  "lastUpdated": "2026-11-14",
+  "lastUpdated": "2026-12-01",
   "cursorTokenRatePerMillion": 0.25,
   "plans": [
     {
@@ -32,7 +32,7 @@
     {
       "id": "auto",
       "displayName": "Auto",
-      "provider": "Cursor",
+      "provider": "GrokBuild",
       "pool": "firstParty",
       "rates": {
         "inputPlusCacheWrite": 1.25,
@@ -46,7 +46,7 @@
     {
       "id": "composer-2.5",
       "displayName": "Composer 2.5",
-      "provider": "Cursor",
+      "provider": "GrokBuild",
       "pool": "firstParty",
       "rates": {
         "input": 0.5,
@@ -79,8 +79,8 @@
     },
     {
       "id": "grok-4.7",
-      "displayName": "Cursor Grok 4.7",
-      "provider": "Cursor",
+      "displayName": "Grok 4.7",
+      "provider": "GrokBuild",
       "pool": "firstParty",
       "rates": {
         "input": 2,
@@ -120,12 +120,12 @@
           "description": "2× standard per-token rates"
         }
       ],
-      "notes": "Jointly trained by Cursor and SpaceXAI; Long context (>256k input tokens) is billed at 2x standard rates, up to 500k; Fast mode is available at 2x pricing; Fast mode for long context (>256k) is billed at 3x standard rates"
+      "notes": "Jointly trained by GrokBuild and SpaceXAI; Long context (>256k input tokens) is billed at 2x standard rates, up to 500k; Fast mode is available at 2x pricing; Fast mode for long context (>256k) is billed at 3x standard rates"
     },
     {
       "id": "grok-4-7-500k",
-      "displayName": "Cursor Grok 4.7 500k",
-      "provider": "Cursor",
+      "displayName": "Grok 4.7 500k",
+      "provider": "GrokBuild",
       "pool": "firstParty",
       "rates": {
         "input": 4,
@@ -156,12 +156,12 @@
           "description": "Fast mode for long-context tier"
         }
       ],
-      "notes": "Jointly trained by Cursor and SpaceXAI; Long context (>256k input tokens) is billed at 2x standard rates, up to 500k; Fast mode is available at 2x pricing; Fast mode for long context (>256k) is billed at 3x standard rates"
+      "notes": "Jointly trained by GrokBuild and SpaceXAI; Long context (>256k input tokens) is billed at 2x standard rates, up to 500k; Fast mode is available at 2x pricing; Fast mode for long context (>256k) is billed at 3x standard rates"
     },
     {
       "id": "grok-4.6",
-      "displayName": "Cursor Grok 4.6",
-      "provider": "Cursor",
+      "displayName": "Grok 4.6",
+      "provider": "GrokBuild",
       "pool": "firstParty",
       "rates": {
         "input": 2,
@@ -200,12 +200,12 @@
           "description": "Higher per-token rates for faster responses"
         }
       ],
-      "notes": "Jointly trained by Cursor and SpaceXAI"
+      "notes": "Jointly trained by GrokBuild and SpaceXAI"
     },
     {
       "id": "grok-4.5",
-      "displayName": "Cursor Grok 4.5",
-      "provider": "Cursor",
+      "displayName": "Grok 4.5",
+      "provider": "GrokBuild",
       "pool": "firstParty",
       "rates": {
         "input": 2,
@@ -238,7 +238,7 @@
           "description": "Higher per-token rates for faster responses"
         }
       ],
-      "notes": "Jointly trained by Cursor and SpaceXAI"
+      "notes": "Jointly trained by GrokBuild and SpaceXAI"
     },
     {
       "id": "claude-4-sonnet",
@@ -778,7 +778,7 @@
     {
       "id": "composer-1",
       "displayName": "Composer 1",
-      "provider": "Cursor",
+      "provider": "GrokBuild",
       "pool": "api",
       "rates": {
         "input": 1.25,
@@ -1489,7 +1489,7 @@
     {
       "id": "grok-bot-default",
       "displayName": "Grok Bot",
-      "provider": "Cursor",
+      "provider": "GrokBuild",
       "pool": "grokBot",
       "rates": {
         "input": 2,
@@ -1499,12 +1499,12 @@
       "aliases": [
         "grok-bot-default"
       ],
-      "notes": "Weekly Grok Bot allowance (resets weekly). Does not consume Cursor Models or Other Models monthly included pools while weekly allowance remains. Metered by serving-model token cost; list rates shown use Cursor Grok 4.7 as reference. After weekly exhaustion, usage continues on shared on-demand if enabled."
+      "notes": "Weekly Grok Bot allowance (resets weekly). Does not consume GrokBuild Models or Other Models monthly included pools while weekly allowance remains. Metered by serving-model token cost; list rates shown use Grok 4.7 as reference. After weekly exhaustion, usage continues on shared on-demand if enabled."
     },
     {
       "id": "grok-bot-automation",
       "displayName": "Grok Bot (automation)",
-      "provider": "Cursor",
+      "provider": "GrokBuild",
       "pool": "grokBot",
       "rates": {
         "input": 2,
@@ -1514,12 +1514,12 @@
       "aliases": [
         "grok-bot-automation"
       ],
-      "notes": "Scheduled routines and automations; same weekly Grok Bot pool as chat (not the Cursor monthly API/first-party pools)."
+      "notes": "Scheduled routines and automations; same weekly Grok Bot pool as chat (not the GrokBuild monthly API/first-party pools)."
     },
     {
       "id": "grok-bot-cua",
       "displayName": "Grok Bot (computer use)",
-      "provider": "Cursor",
+      "provider": "GrokBuild",
       "pool": "grokBot",
       "rates": {
         "input": 2,
@@ -1529,7 +1529,7 @@
       "aliases": [
         "grok-bot-cua"
       ],
-      "notes": "Browser and computer-use turns; same weekly Grok Bot pool. Cloud agents launched by Grok Bot bill separately to your Cursor plan (first-party/API pools)."
+      "notes": "Browser and computer-use turns; same weekly Grok Bot pool. Cloud agents launched by Grok Bot bill separately to your GrokBuild plan (first-party/API pools)."
     },
     {
       "id": "gemini-3-5-flash-lite",
@@ -1568,9 +1568,9 @@
       "provider": "Google",
       "pool": "api",
       "rates": {
-        "input": 2,
-        "cacheRead": 0.1,
-        "output": 10
+        "input": 4,
+        "cacheRead": 0.2,
+        "output": 20
       },
       "aliases": [
         "gemini-4-carbon"
@@ -1620,6 +1620,22 @@
       ],
       "docsUrl": "https://cursor.com/docs/models/gemini-4-hydrogen",
       "notes": "-"
+    },
+    {
+      "id": "gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "provider": "Google",
+      "pool": "api",
+      "rates": {
+        "input": 3,
+        "cacheRead": 0.15,
+        "output": 15
+      },
+      "notes": "-",
+      "aliases": [
+        "gemini-4-neon"
+      ],
+      "docsUrl": "https://cursor.com/docs/models/gemini-4-neon"
     },
     {
       "id": "muse-wonder",

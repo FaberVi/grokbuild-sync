@@ -45,7 +45,7 @@ describe("grok-bot-usage-cache", () => {
       resetsAtIso: "2026-10-30T00:00:00.000Z",
       cachedAtIso: "2026-10-24T12:00:00.000Z",
     };
-    const m = memento({ "cursorUsage.grokBotWeeklyCache": cached });
+    const m = memento({ "grokbuildSync.grokBotWeeklyCache": cached });
     const now = Date.parse("2026-10-25T00:00:00.000Z");
     expect(isGrokBotUsageCacheValid(cached, now)).toBeTrue();
     const result = resolveGrokBotUsageWithCache(m, null, now);
@@ -60,7 +60,7 @@ describe("grok-bot-usage-cache", () => {
       resetsAtIso: "2026-10-20T00:00:00.000Z",
       cachedAtIso: "2026-10-19T00:00:00.000Z",
     };
-    const m = memento({ "cursorUsage.grokBotWeeklyCache": cached });
+    const m = memento({ "grokbuildSync.grokBotWeeklyCache": cached });
     const now = Date.parse("2026-10-28T00:00:00.000Z");
     expect(isGrokBotUsageCacheValid(cached, now)).toBeFalse();
     const result = resolveGrokBotUsageWithCache(m, null, now);

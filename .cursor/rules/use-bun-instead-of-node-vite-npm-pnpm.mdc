@@ -3,9 +3,9 @@ description: Use Bun for installs, tests, and npm scripts in this VS Code extens
 alwaysApply: true
 ---
 
-# Toolchain: Bun (cursor-usage)
+# Toolchain: Bun (grokbuild-sync)
 
-This repository is a **VS Code / Cursor extension**, not a Bun web app. Use Bun as the package manager and script runner. Do not replace the existing bundler or introduce a Vite/React server.
+This repository is a **VS Code / GrokBuild extension**, not a Bun web app. Use Bun as the package manager and script runner. Do not replace the existing bundler or introduce a Vite/React server.
 
 ## Commands
 
@@ -23,7 +23,7 @@ This repository is a **VS Code / Cursor extension**, not a Bun web app. Use Bun 
 
 ## Runtime constraints
 
-- Extension host code targets **Node** (esbuild `platform: "node"`, `target: "node18"`) inside Cursor/VS Code. Do not add `Bun.serve()`, `bun:sqlite` for the extension, Redis/Postgres clients, or a React frontend.
+- Extension host code targets **Node** (esbuild `platform: "node"`, `target: "node18"`) inside GrokBuild/VS Code. Do not add `Bun.serve()`, `bun:sqlite` for the extension, Redis/Postgres clients, or a React frontend.
 - SQLite in product code uses **sql.js** (WASM), packaged in the VSIX. Conversation/auth reads use the btree reader, not a native `sqlite3` binary.
 - Dashboard UI is static webview JS/CSS under `media/dashboard/`, bundled by esbuild. No Vite, no Tailwind setup in this repo.
 - `package-lock.json` may exist for npm consumers; dependency changes should still be made with Bun so `bun.lock` stays the source of truth for CI.

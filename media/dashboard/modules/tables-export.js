@@ -26,7 +26,7 @@ export function exportCsv() {
   const events = local.activityTab === "grokBot" ? getSortedGrokBotEvents() : getSortedEvents();
   const spendCol = getActiveCurrency() === "eur" ? "SpendEUR" : "SpendUSD";
   const tokenCostCol = getActiveCurrency() === "eur" ? "TokenCostEUR" : "TokenCostUSD";
-  const feeCol = getActiveCurrency() === "eur" ? "CursorFeeEUR" : "CursorFeeUSD";
+  const feeCol = getActiveCurrency() === "eur" ? "GrokBuildFeeEUR" : "GrokBuildFeeUSD";
   const header = ["Date", "Type", "Model", "MaxMode", "Tokens", "InputTokens", "OutputTokens", "CacheWrite", "CacheRead", "Requests", spendCol, tokenCostCol, feeCol];
   const lines = [header.join(",")];
   for (const e of events) {
@@ -55,7 +55,7 @@ export function exportCsv() {
   const a = document.createElement("a");
   a.href = url;
   const archive = local.activityTab === "grokBot" ? "grok-bot-" : "";
-  a.download = "cursor-usage-" + archive + local.range + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+  a.download = "grokbuild-sync-" + archive + local.range + "-" + new Date().toISOString().slice(0, 10) + ".csv";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Changed
+- Opening the editor refreshes status-bar percentages only. Event history, spend, and conversation titles load when the dashboard is opened.
+- Visible product name is **GrokBuild-Sync**. Extension id is `grokbuild-sync`, commands are `grokbuild-sync.*`, and settings are `grokbuildSync.*`. Saved `cursorUsage.*` values and the old command ids still work.
+- First-party catalog labels use **GrokBuild** as the provider and drop the "Cursor" prefix from Grok model names. Usage slugs such as `cursor-grok-4.7` still resolve.
+- **Gemini 4 Carbon** list rates are **$4 / $0.20 cache read / $20** per million tokens from 2026-12-01. A pricing-docs sync applies that dated note instead of the introductory table cells ($2 / $0.10 / $10).
+- Bundled pricing catalog `lastUpdated` is `2026-12-01`.
+- GitHub repository is **FaberVi/grokbuild-sync**; Open VSX / packaging ids use `grokbuild-sync` and `grokbuild-sync-auto`.
+
+### Added
+- **Gemini 4 Neon** ($3 / $0.15 cache read / $15 per million tokens) in the bundled pricing catalog.
+
 ## [1.0.11] - 2026-11-18
 
 ### Changed

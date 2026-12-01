@@ -7,7 +7,7 @@ export function getDateLocale(locale: DashboardLocale): string {
 
 const MESSAGES = {
   en: {
-    title: "Cursor Usage",
+    title: "GrokBuild-Sync",
     included: "Included",
     onDemand: "On-demand",
     unlimited: "Unlimited",
@@ -45,7 +45,7 @@ const MESSAGES = {
     noUsageInPeriod: "No usage in this period",
     openDashboard: "Open Dashboard",
     refresh: "Refresh",
-    fetchError: "Could not fetch Cursor usage data. Click to see options.",
+    fetchError: "Could not fetch GrokBuild usage data. Click to see options.",
     usageUnavailable: "Usage unavailable",
     errorPrefix: "Error",
     warningEventsFetchFailed: "Usage events could not be refreshed; charts and activity may be outdated.",
@@ -53,20 +53,20 @@ const MESSAGES = {
     warningSpendFetchFailed: "Daily spend breakdown could not be refreshed.",
     warningEventStoreSyncFailed: "Could not save usage events locally; showing the latest API snapshot.",
     warningGrokBotUsageCached:
-      "Weekly Grok pool meter is from cache — Cursor get-sand-usage-status is temporarily unavailable.",
+      "Weekly Grok pool meter is from cache — GrokBuild get-sand-usage-status is temporarily unavailable.",
     showLogs: "Show Logs",
-    usageUnavailableDetail: "Cursor usage unavailable: {error}",
-    usageNotAvailableYet: "Cursor usage data is not available yet.",
-    pricingSyncProgress: "Cursor Usage: syncing pricing catalog…",
+    usageUnavailableDetail: "GrokBuild-Sync unavailable: {error}",
+    usageNotAvailableYet: "GrokBuild usage data is not available yet.",
+    pricingSyncProgress: "GrokBuild-Sync: syncing pricing catalog…",
     pricingSyncSuccess: "Pricing catalog updated ({updated} models refreshed, {added} new).",
     pricingSyncFailed: "Pricing catalog sync failed: {error}",
     fetchUsageFailed: "Could not fetch usage data",
     errorDetailUsageDataUnavailable:
-      "Cursor could not load usage (sign-in, account setup, or API unavailable). See the Output panel “Cursor Usage” for request logs.",
+      "GrokBuild could not load usage (sign-in, account setup, or API unavailable). See the Output panel “GrokBuild-Sync” for request logs.",
     statusBarUsage: "Usage",
   },
   it: {
-    title: "Utilizzo Cursor",
+    title: "GrokBuild-Sync",
     included: "Incluso",
     onDemand: "On-Demand",
     unlimited: "Illimitato",
@@ -112,16 +112,16 @@ const MESSAGES = {
     warningSpendFetchFailed: "Impossibile aggiornare il breakdown della spesa giornaliera.",
     warningEventStoreSyncFailed: "Impossibile salvare gli eventi in locale; mostrato l'ultimo snapshot API.",
     warningGrokBotUsageCached:
-      "Pool Grok settimanale da cache — get-sand-usage-status di Cursor non è momentaneamente disponibile.",
+      "Pool Grok settimanale da cache — get-sand-usage-status di GrokBuild non è momentaneamente disponibile.",
     showLogs: "Mostra log",
-    usageUnavailableDetail: "Utilizzo Cursor non disponibile: {error}",
-    usageNotAvailableYet: "I dati di utilizzo Cursor non sono ancora disponibili.",
-    pricingSyncProgress: "Cursor Usage: sincronizzazione catalogo prezzi…",
+    usageUnavailableDetail: "GrokBuild-Sync non disponibile: {error}",
+    usageNotAvailableYet: "I dati di utilizzo GrokBuild non sono ancora disponibili.",
+    pricingSyncProgress: "GrokBuild-Sync: sincronizzazione catalogo prezzi…",
     pricingSyncSuccess: "Catalogo prezzi aggiornato ({updated} modelli aggiornati, {added} nuovi).",
     pricingSyncFailed: "Sincronizzazione catalogo prezzi non riuscita: {error}",
     fetchUsageFailed: "Impossibile recuperare i dati di utilizzo",
     errorDetailUsageDataUnavailable:
-      "Cursor non ha potuto caricare l'utilizzo (accesso, configurazione account o API non disponibile). Controlla il pannello Output “Cursor Usage” per i log delle richieste.",
+      "GrokBuild non ha potuto caricare l'utilizzo (accesso, configurazione account o API non disponibile). Controlla il pannello Output “GrokBuild-Sync” per i log delle richieste.",
     statusBarUsage: "Utilizzo",
   },
 } as const;

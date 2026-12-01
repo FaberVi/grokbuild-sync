@@ -22,7 +22,7 @@ type ProgressBarRenderer = {
   divider: () => string;
 };
 
-export const OPEN_DURATION_SETTING_COMMAND = "cursor-usage.openDurationSetting";
+export const OPEN_DURATION_SETTING_COMMAND = "grokbuild-sync.openDurationSetting";
 
 type SummaryColumn = {
   label: string;

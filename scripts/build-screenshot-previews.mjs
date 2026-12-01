@@ -107,7 +107,7 @@ const data = {
     tier: "Teams",
     accountType: "team",
     planKind: "teams",
-    displayName: "Cursor Teams",
+    displayName: "Teams",
     priceLabel: "40 € / mese",
   },
 };
@@ -226,7 +226,7 @@ const tooltipHtml = `<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title>Cursor Usage Tooltip Preview</title>
+  <title>GrokBuild-Sync Tooltip Preview</title>
   <style>
     body {
       margin: 0;

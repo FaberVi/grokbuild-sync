@@ -183,7 +183,11 @@ describe("resolveModelPricing", () => {
     expect(fable52?.entry.id).toBe("claude-fable-5-2");
     expect(fable52?.effectiveRates).toEqual({ input: 8, cacheWrite: 10, cacheRead: 0.2, output: 40 });
     expect(resolveModelPricing("claude-fable-5-1")?.hidden).toBe(true);
-    expect(resolveModelPricing("gemini-4-carbon")?.rates).toEqual({ input: 2, cacheRead: 0.1, output: 10 });
+    expect(resolveModelPricing("gemini-4-carbon")?.rates).toEqual({ input: 4, cacheRead: 0.2, output: 20 });
+    const neon = resolveModelPricing("gemini-4-neon");
+    expect(neon?.displayName).toBe("Gemini 4 Neon");
+    expect(neon?.pool).toBe("api");
+    expect(neon?.rates).toEqual({ input: 3, cacheRead: 0.15, output: 15 });
     expect(resolveModelPricingDetailed("gemini-4-hydrogen-xhigh")?.entry.rates.output).toBe(7.5);
     expect(resolveModelPricingDetailed("deepseek-v41-flash-1017-high")?.variant?.id).toBe("high");
     expect(getModelPricingCatalog().plans.some((plan) => plan.id === "start")).toBe(true);

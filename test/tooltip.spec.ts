@@ -247,7 +247,7 @@ describe("buildUsageByModelHeadingMarkdown", () => {
     const markdown = buildUsageByModelHeadingMarkdown("billingCycle", "en");
 
     expect(markdown).toContain("**Usage by Model** *(Current Billing Cycle)*");
-    expect(markdown).toContain("[Change](command:cursor-usage.openDurationSetting)");
+    expect(markdown).toContain("[Change](command:grokbuild-sync.openDurationSetting)");
   });
 
   it("renders Italian labels when locale is it", () => {

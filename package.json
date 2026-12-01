@@ -1,14 +1,14 @@
 {
-  "name": "cursor-usage",
-  "displayName": "Cursor Usage (Community)",
-  "description": "Shows your Cursor IDE usage (included requests and on-demand spend) in the status bar",
-  "version": "1.0.11",
+  "name": "grokbuild-sync",
+  "displayName": "GrokBuild-Sync",
+  "description": "Shows your GrokBuild usage (included requests and on-demand spend) in the status bar",
+  "version": "1.1.0",
   "publisher": "fabervi",
   "license": "MIT",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/FaberVi/cursor-usage"
+    "url": "https://github.com/FaberVi/grokbuild-sync"
   },
   "engines": {
     "vscode": "^1.128.0"
@@ -24,26 +24,26 @@
   "contributes": {
     "commands": [
       {
-        "command": "cursor-usage.showDetails",
-        "title": "Cursor Usage (Community): Show Details"
+        "command": "grokbuild-sync.showDetails",
+        "title": "GrokBuild-Sync: Show Details"
       },
       {
-        "command": "cursor-usage.refresh",
-        "title": "Cursor Usage (Community): Refresh"
+        "command": "grokbuild-sync.refresh",
+        "title": "GrokBuild-Sync: Refresh"
       },
       {
-        "command": "cursor-usage.refreshPricingCatalog",
-        "title": "Cursor Usage (Community): Refresh Pricing Catalog"
+        "command": "grokbuild-sync.refreshPricingCatalog",
+        "title": "GrokBuild-Sync: Refresh Pricing Catalog"
       },
       {
-        "command": "cursor-usage.openDashboard",
-        "title": "Cursor Usage (Community): Open Dashboard"
+        "command": "grokbuild-sync.openDashboard",
+        "title": "GrokBuild-Sync: Open Dashboard"
       }
     ],
     "configuration": {
-      "title": "Cursor Usage (Community)",
+      "title": "GrokBuild-Sync",
       "properties": {
-        "cursorUsage.pollInterval": {
+        "grokbuildSync.pollInterval": {
           "type": "number",
           "default": 5,
           "enum": [
@@ -62,12 +62,12 @@
           ],
           "description": "How often to refresh usage data (in minutes)"
         },
-        "cursorUsage.minimalMode": {
+        "grokbuildSync.minimalMode": {
           "type": "boolean",
           "default": false,
           "description": "Show only the active metric: premium requests if not exhausted, or credits if premium is used up"
         },
-        "cursorUsage.usageDuration": {
+        "grokbuildSync.usageDuration": {
           "type": "string",
           "default": "billingCycle",
           "enum": [
@@ -90,7 +90,7 @@
           ],
           "description": "Time range for the usage-by-model breakdown in the tooltip. Current Billing Cycle falls back to Last 30 Days when reset metadata is unavailable."
         },
-        "cursorUsage.modelBreakdownSortBy": {
+        "grokbuildSync.modelBreakdownSortBy": {
           "type": "string",
           "default": "tokens",
           "enum": [
@@ -107,7 +107,7 @@
           ],
           "description": "Sort column for the usage-by-model table."
         },
-        "cursorUsage.modelBreakdownSortOrder": {
+        "grokbuildSync.modelBreakdownSortOrder": {
           "type": "string",
           "default": "desc",
           "enum": [
@@ -120,12 +120,12 @@
           ],
           "description": "Sort direction for the usage-by-model table."
         },
-        "cursorUsage.excludeZeroTokenModels": {
+        "grokbuildSync.excludeZeroTokenModels": {
           "type": "boolean",
           "default": false,
           "description": "Hide rows in the usage-by-model table where token usage is zero."
         },
-        "cursorUsage.quotaAwareEventDisplay": {
+        "grokbuildSync.quotaAwareEventDisplay": {
           "type": "boolean",
           "default": true,
           "description": "In the dashboard, show included usage as requests and on-demand usage as spend instead of showing raw request and spend values for every event."

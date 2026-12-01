@@ -39,12 +39,12 @@ export function renderDashboardHtml(
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="${csp}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cursor Usage</title>
+  <title>GrokBuild-Sync</title>
   <link rel="stylesheet" href="${assets.cssUri}">
 </head>
 <body>
   <header class="dashboard-header">
-    <h1>Cursor Usage</h1>
+    <h1>GrokBuild-Sync</h1>
     <div class="header-actions">
       <span id="last-updated" class="muted"></span>
       <select id="currency-select" class="header-select" aria-label="Currency">
@@ -201,7 +201,7 @@ function renderPricingTabPanel(): string {
       <div class="pricing-header-meta">
         <span id="pricing-updated" class="muted small"></span>
         <span id="pricing-sync-badge" class="pricing-sync-badge hidden"></span>
-        <button type="button" id="pricing-refresh-btn" class="pricing-refresh-btn" data-i18n="pricingRefreshFromCursor">Refresh from Cursor</button>
+        <button type="button" id="pricing-refresh-btn" class="pricing-refresh-btn" data-i18n="pricingRefreshFromGrokBuild">Refresh from GrokBuild</button>
         <a id="pricing-source" class="pricing-source-link" href="https://cursor.com/docs/models-and-pricing" target="_blank" rel="noopener noreferrer" data-i18n="pricingSource">Official source</a>
         <span id="pricing-sync-status" class="muted small pricing-sync-status" role="status" aria-live="polite"></span>
         <span class="muted small" id="pricing-range-label"></span>
@@ -212,7 +212,7 @@ function renderPricingTabPanel(): string {
       <div class="pricing-pool-banner">
         <div class="pricing-pool-card">
           <strong data-i18n="pricingPoolFirstParty">First-party models</strong>
-          <p class="muted small" data-i18n="pricingPoolFirstPartyDesc">Auto, Composer 2.5, Cursor Grok — generous included usage</p>
+          <p class="muted small" data-i18n="pricingPoolFirstPartyDesc">Auto, Composer 2.5, Grok — generous included usage</p>
         </div>
         <div class="pricing-pool-card">
           <strong data-i18n="pricingPoolApi">API pool</strong>
@@ -220,7 +220,7 @@ function renderPricingTabPanel(): string {
         </div>
         <div class="pricing-pool-card">
           <strong data-i18n="pricingPoolGrokBot">Grok Bot (weekly)</strong>
-          <p class="muted small" data-i18n="pricingPoolGrokBotDesc">Separate weekly allowance; not counted against monthly Cursor Models / API pools</p>
+          <p class="muted small" data-i18n="pricingPoolGrokBotDesc">Separate weekly allowance; not counted against monthly GrokBuild models / API pools</p>
         </div>
       </div>
       <p class="pricing-modes-note muted small" data-i18n="pricingModesNote">Reasoning/thinking usually keeps the same $/M rates but uses more tokens. Fast and Max Mode can change per-token rates — see the Modes table under each model.</p>

@@ -136,7 +136,7 @@ export function updateStatusBar(data: UsagePayload, ctx: StatusBarContext): void
 
   const tooltip = new vscode.MarkdownString();
   tooltip.isTrusted = {
-    enabledCommands: [OPEN_DASHBOARD_COMMAND, "cursor-usage.refresh", OPEN_DURATION_SETTING_COMMAND],
+    enabledCommands: [OPEN_DASHBOARD_COMMAND, "grokbuild-sync.refresh", OPEN_DURATION_SETTING_COMMAND],
   };
   tooltip.supportThemeIcons = true;
   tooltip.supportHtml = true;
@@ -187,7 +187,7 @@ export function updateStatusBar(data: UsagePayload, ctx: StatusBarContext): void
   }
 
   md += `<hr>\n\n`;
-  md += `[${t(locale, "openDashboard")}](command:${OPEN_DASHBOARD_COMMAND}) | [${t(locale, "refresh")}](command:cursor-usage.refresh)`;
+  md += `[${t(locale, "openDashboard")}](command:${OPEN_DASHBOARD_COMMAND}) | [${t(locale, "refresh")}](command:grokbuild-sync.refresh)`;
 
   tooltip.appendMarkdown(md);
   ctx.statusBarItem.tooltip = tooltip;

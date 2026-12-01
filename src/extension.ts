@@ -3,6 +3,7 @@ import { configure } from "./cursor-api";
 import { resolveConfiguredUsageDuration } from "./duration-options";
 import { DashboardPanel, OPEN_DASHBOARD_COMMAND } from "./dashboard-panel";
 import { getDashboardLocale } from "./dashboard-locale-state";
+import { readGrokbuildSetting, grokbuildSettingChanged } from "./extension-settings";
 import { OPEN_DURATION_SETTING_COMMAND } from "./tooltip";
 import { t, tf } from "./i18n";
 import {
@@ -21,7 +22,7 @@ import {
 } from "./extension-refresh";
 
 export function activate(context: vscode.ExtensionContext) {
-  const outputChannel = vscode.window.createOutputChannel("Cursor Usage");
+  const outputChannel = vscode.window.createOutputChannel("GrokBuild-Sync");
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   statusBarItem.command = OPEN_DASHBOARD_COMMAND;
   statusBarItem.text = `$(loading~spin) ${t(getDashboardLocale(context), "statusBarUsage")}`;
@@ -32,9 +33,9 @@ export function activate(context: vscode.ExtensionContext) {
   configure({ logger: log });
   log("Extension activating...");
 
-  const showDetailsCmd = vscode.commands.registerCommand("cursor-usage.showDetails", showDetails);
-  const refreshCmd = vscode.commands.registerCommand("cursor-usage.refresh", () => updateUsage({ force: true }));
-  const refreshPricingCmd = vscode.commands.registerCommand("cursor-usage.refreshPricingCatalog", async () => {
+  const showDetailsCmd = vscode.commands.registerCommand("grokbuild-sync.showDetails", showDetails);
+  const refreshCmd = vscode.commands.registerCommand("grokbuild-sync.refresh", () => updateUsage({ force: true }));
+  const refreshPricingCmd = vscode.commands.registerCommand("grokbuild-sync.refreshPricingCatalog", async () => {
     const locale = getDashboardLocale(context);
     try {
       const result = await vscode.window.withProgress(
@@ -56,9 +57,10 @@ export function activate(context: vscode.ExtensionContext) {
   });
   const openDurationSettingCmd = vscode.commands.registerCommand(
     OPEN_DURATION_SETTING_COMMAND,
-    () => vscode.commands.executeCommand("workbench.action.openSettings", "cursorUsage.usageDuration"),
+    () => vscode.commands.executeCommand("workbench.action.openSettings", "grokbuildSync.usageDuration"),
   );
   const openDashboardCmd = vscode.commands.registerCommand(OPEN_DASHBOARD_COMMAND, () => {
+    const alreadyOpen = Boolean(DashboardPanel.currentPanel);
     DashboardPanel.createOrShow(
       context,
       updateUsage,
@@ -68,25 +70,38 @@ export function activate(context: vscode.ExtensionContext) {
       isUsageRefreshBusy,
     );
     DashboardPanel.currentPanel?.postState(getDashboardState());
+    if (!alreadyOpen) void updateUsage({ scope: "full" });
+  });
+
+  const legacyShowDetailsCmd = vscode.commands.registerCommand("cursor-usage.showDetails", showDetails);
+  const legacyRefreshCmd = vscode.commands.registerCommand("cursor-usage.refresh", () => updateUsage({ force: true }));
+  const legacyRefreshPricingCmd = vscode.commands.registerCommand("cursor-usage.refreshPricingCatalog", () => {
+    void vscode.commands.executeCommand("grokbuild-sync.refreshPricingCatalog");
+  });
+  const legacyOpenDashboardCmd = vscode.commands.registerCommand("cursor-usage.openDashboard", () => {
+    void vscode.commands.executeCommand("grokbuild-sync.openDashboard");
+  });
+  const legacyOpenDurationCmd = vscode.commands.registerCommand("cursor-usage.openDurationSetting", () => {
+    void vscode.commands.executeCommand(OPEN_DURATION_SETTING_COMMAND);
   });
 
   const configListener = vscode.workspace.onDidChangeConfiguration((e) => {
     if (
-      e.affectsConfiguration("cursorUsage.minimalMode")
-      || e.affectsConfiguration("cursorUsage.usageDuration")
-      || e.affectsConfiguration("cursorUsage.modelBreakdownSortBy")
-      || e.affectsConfiguration("cursorUsage.modelBreakdownSortOrder")
-      || e.affectsConfiguration("cursorUsage.excludeZeroTokenModels")
-      || e.affectsConfiguration("cursorUsage.quotaAwareEventDisplay")
+      grokbuildSettingChanged(e, "minimalMode")
+      || grokbuildSettingChanged(e, "usageDuration")
+      || grokbuildSettingChanged(e, "modelBreakdownSortBy")
+      || grokbuildSettingChanged(e, "modelBreakdownSortOrder")
+      || grokbuildSettingChanged(e, "excludeZeroTokenModels")
+      || grokbuildSettingChanged(e, "quotaAwareEventDisplay")
     ) {
       refreshStatusBarFromLastData();
       DashboardPanel.currentPanel?.postState(getDashboardState());
     }
-    if (e.affectsConfiguration("cursorUsage.usageDuration")) {
+    if (grokbuildSettingChanged(e, "usageDuration")) {
       const state = getDashboardState();
       const hasBillingCycle = Boolean(state?.resetsAt);
       const range = resolveConfiguredUsageDuration(
-        vscode.workspace.getConfiguration("cursorUsage").get("usageDuration"),
+        readGrokbuildSetting("usageDuration", "billingCycle"),
         hasBillingCycle,
       );
       DashboardPanel.currentPanel?.postRangePreference(range);
@@ -112,6 +127,11 @@ export function activate(context: vscode.ExtensionContext) {
     refreshPricingCmd,
     openDurationSettingCmd,
     openDashboardCmd,
+    legacyShowDetailsCmd,
+    legacyRefreshCmd,
+    legacyRefreshPricingCmd,
+    legacyOpenDashboardCmd,
+    legacyOpenDurationCmd,
     configListener,
     docChangeListener,
     focusListener,
@@ -120,7 +140,7 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   log("Extension activated, fetching initial usage...");
-  updateUsage();
+  void updateUsage({ scope: "summary" });
 }
 
 export async function deactivate() {

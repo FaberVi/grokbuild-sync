@@ -4,7 +4,7 @@ import packageJson from "../package.json";
 
 describe("package configuration", () => {
   it("shows a friendly label for billing cycle in the usage duration setting", () => {
-    const usageDurationConfig = packageJson.contributes.configuration.properties["cursorUsage.usageDuration"];
+    const usageDurationConfig = packageJson.contributes.configuration.properties["grokbuildSync.usageDuration"];
 
     expect(usageDurationConfig.enum).toContain("billingCycle");
     expect(usageDurationConfig.enumItemLabels).toEqual([
@@ -19,16 +19,16 @@ describe("package configuration", () => {
     const packageScript = readFileSync("scripts/package-extension.mjs", "utf-8");
     const prepareVsmScript = readFileSync("scripts/prepare-vsm-package.mjs", "utf-8");
 
-    expect(packageJson.displayName).toBe("Cursor Usage (Community)");
+    expect(packageJson.displayName).toBe("GrokBuild-Sync");
     expect(packageJson.publisher).toBe("fabervi");
-    expect(packageScript).toContain("cursor-usage-auto");
-    expect(prepareVsmScript).toContain("cursor-usage-auto");
+    expect(packageScript).toContain("grokbuild-sync-auto");
+    expect(prepareVsmScript).toContain("grokbuild-sync-auto");
     expect(packageJson.scripts["publish:vsm"]).toContain("publish-extension.mjs vsm");
   });
 
   it("exposes model table sorting settings with token-desc defaults", () => {
-    const sortByConfig = packageJson.contributes.configuration.properties["cursorUsage.modelBreakdownSortBy"];
-    const sortOrderConfig = packageJson.contributes.configuration.properties["cursorUsage.modelBreakdownSortOrder"];
+    const sortByConfig = packageJson.contributes.configuration.properties["grokbuildSync.modelBreakdownSortBy"];
+    const sortOrderConfig = packageJson.contributes.configuration.properties["grokbuildSync.modelBreakdownSortOrder"];
 
     expect(sortByConfig.default).toBe("tokens");
     expect(sortByConfig.enum).toEqual(["model", "requests", "tokens", "spend"]);
@@ -40,14 +40,14 @@ describe("package configuration", () => {
   });
 
   it("exposes a setting to hide zero-token models in the breakdown", () => {
-    const hideZeroTokenConfig = packageJson.contributes.configuration.properties["cursorUsage.excludeZeroTokenModels"];
+    const hideZeroTokenConfig = packageJson.contributes.configuration.properties["grokbuildSync.excludeZeroTokenModels"];
 
     expect(hideZeroTokenConfig.default).toBe(false);
     expect(hideZeroTokenConfig.type).toBe("boolean");
   });
 
   it("exposes a setting for quota-aware event display", () => {
-    const quotaAwareConfig = packageJson.contributes.configuration.properties["cursorUsage.quotaAwareEventDisplay"];
+    const quotaAwareConfig = packageJson.contributes.configuration.properties["grokbuildSync.quotaAwareEventDisplay"];
 
     expect(quotaAwareConfig.default).toBe(true);
     expect(quotaAwareConfig.type).toBe("boolean");

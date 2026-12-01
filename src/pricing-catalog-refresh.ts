@@ -36,7 +36,7 @@ export async function refreshPricingCatalog(): Promise<PricingSyncResult> {
   if (pricingSyncInFlight) return pricingSyncInFlight;
 
   pricingSyncInFlight = (async () => {
-  logFn("Syncing pricing catalog from Cursor docs...");
+  logFn("Syncing pricing catalog from GrokBuild docs...");
   const result = await syncPricingCatalog(pricingCatalogStore);
   const overlay = pricingCatalogStore.load();
   setPricingCatalogOverlay(

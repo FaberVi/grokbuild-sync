@@ -129,7 +129,7 @@ function renderEventDetailOfficialPricing(event) {
     ]);
   }
   if (breakdown.cursorTokenFeeCents > 0) {
-    rows.push([t("pricingCursorTokenFee"), "—", formatCents(breakdown.cursorTokenFeeCents)]);
+    rows.push([t("pricingGrokBuildTokenFee"), "—", formatCents(breakdown.cursorTokenFeeCents)]);
   }
 
   const actualCents = event.spendCents || 0;
@@ -161,7 +161,7 @@ function renderEventDetailCost(event) {
 
   if (showSpend) {
     if (tokenCost > 0) rows.push([t("eventModelTokenCost"), formatCents(tokenCost)]);
-    if (fee > 0) rows.push([t("eventCursorTokenFee"), formatCents(fee)]);
+    if (fee > 0) rows.push([t("eventGrokBuildTokenFee"), formatCents(fee)]);
     rows.push([t("eventTotalCharged"), formatCents(charged)]);
   } else {
     rows.push([t("eventBilling"), t("eventIncludedInPlan")]);

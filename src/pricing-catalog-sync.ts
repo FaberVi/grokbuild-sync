@@ -1,6 +1,11 @@
 import type { ModelPricingCatalog, ModelPricingCatalogOverlay, ModelPricingEntry, ParsedPlanPricingInfo } from "./model-pricing-types";
 import { getBundledModelPricingCatalog, validateCatalog } from "./model-pricing-resolve";
-import { mergeCatalogsWithStats } from "./pricing-catalog-merge";
+import {
+  brandCatalogDisplayName,
+  brandCatalogNotes,
+  brandCatalogProvider,
+  mergeCatalogsWithStats,
+} from "./pricing-catalog-merge";
 import { PricingCatalogStore, type PricingCatalogOverlay } from "./pricing-catalog-store";
 import { withTimeout } from "./cursor-api-utils";
 
@@ -22,8 +27,54 @@ export type PricingSyncResult = {
   runtimeOnlyModelIds: string[];
 };
 
+const ENGLISH_MONTHS: Record<string, number> = {
+  january: 1,
+  february: 2,
+  march: 3,
+  april: 4,
+  may: 5,
+  june: 6,
+  july: 7,
+  august: 8,
+  september: 9,
+  october: 10,
+  november: 11,
+  december: 12,
+};
+
+const SCHEDULED_NOTE_RATES =
+  /From ([A-Za-z]+ \d{1,2}, \d{4}): \$([0-9]+(?:\.[0-9]+)?) input, \$([0-9]+(?:\.[0-9]+)?) cache read, \$([0-9]+(?:\.[0-9]+)?) output/i;
+
 function normalizeDisplayName(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function englishDateToIso(text: string): string | null {
+  const match = text.match(/^([A-Za-z]+) (\d{1,2}), (\d{4})$/);
+  if (!match) return null;
+  const month = ENGLISH_MONTHS[match[1]!.toLowerCase()];
+  const day = Number(match[2]);
+  if (!month || !Number.isInteger(day) || day < 1 || day > 31) return null;
+  return `${match[3]}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+/** Applies a dated "From Month D, YYYY" rate clause once `asOf` is on or after that day. */
+function applyScheduledNoteRates(row: ParsedPricingRow, asOf: string): ParsedPricingRow {
+  const notes = row.notes;
+  if (!notes) return row;
+  const match = notes.match(SCHEDULED_NOTE_RATES);
+  if (!match) return row;
+  const effective = englishDateToIso(match[1]!);
+  if (!effective || asOf < effective) return row;
+  return {
+    ...row,
+    rates: {
+      ...row.rates,
+      input: Number(match[2]),
+      cacheRead: Number(match[3]),
+      output: Number(match[4]),
+    },
+  };
 }
 
 function parseDollarCell(cell: string): number | undefined {
@@ -219,6 +270,7 @@ function isBundledModel(entry: ModelPricingEntry, bundled: ModelPricingCatalog):
 export function buildOverlayFromMarkdown(
   markdown: string,
   baseCatalog: ModelPricingCatalog = getBundledModelPricingCatalog(),
+  asOf: string = new Date().toISOString().slice(0, 10),
 ): {
   overlay: ModelPricingCatalogOverlay;
   warnings: string[];
@@ -240,38 +292,36 @@ export function buildOverlayFromMarkdown(
   let added = 0;
 
   const pushRow = (row: ParsedPricingRow, defaultPool: "firstParty" | "api") => {
-    const existing = findExistingByDisplayName(byDisplayName, row.displayName);
+    const priced = applyScheduledNoteRates(row, asOf);
+    const existing = findExistingByDisplayName(byDisplayName, priced.displayName);
     if (existing) {
       if (seenIds.has(existing.id)) return;
       seenIds.add(existing.id);
       overlayModels.push({
         id: existing.id,
         displayName: existing.displayName,
-        provider: row.provider || existing.provider,
+        provider: brandCatalogProvider(priced.provider || existing.provider),
         pool: existing.pool,
-        rates: row.rates,
-        hidden: row.hidden,
-        notes: row.notes,
+        rates: priced.rates,
+        hidden: priced.hidden,
+        notes: brandCatalogNotes(priced.notes),
       });
       updated += 1;
       return;
     }
 
-    const id = slugFromDisplayName(row.displayName);
+    const id = slugFromDisplayName(priced.displayName);
     if (seenIds.has(id)) return;
     seenIds.add(id);
-    const displayName =
-      defaultPool === "firstParty" && !/^cursor\s+/i.test(row.displayName)
-        ? `Cursor ${row.displayName}`
-        : row.displayName;
+    const displayName = brandCatalogDisplayName(priced.displayName);
     overlayModels.push({
       id,
       displayName,
-      provider: row.provider,
+      provider: brandCatalogProvider(priced.provider),
       pool: defaultPool,
-      rates: row.rates,
-      hidden: row.hidden,
-      notes: row.notes,
+      rates: priced.rates,
+      hidden: priced.hidden,
+      notes: brandCatalogNotes(priced.notes),
       aliases: [id],
     });
     added += 1;
@@ -283,11 +333,10 @@ export function buildOverlayFromMarkdown(
 
   const plans = parseMarkdownPlans(markdown);
   const cursorTokenRatePerMillion = parseCursorTokenRate(markdown);
-  const today = new Date().toISOString().slice(0, 10);
 
   const overlay: ModelPricingCatalogOverlay = {
     sourceUrl: baseCatalog.sourceUrl,
-    lastUpdated: today,
+    lastUpdated: asOf,
     models: overlayModels,
   };
   if (plans.length) overlay.plans = plans;
@@ -325,8 +374,13 @@ export async function syncPricingCatalogFromMarkdown(
   markdown: string,
   store?: PricingCatalogStore,
   sourceUrl: string = PRICING_DOCS_URL,
+  asOf?: string,
 ): Promise<PricingSyncResult> {
-  const { overlay, warnings, updated, added, runtimeOnlyModelIds } = buildOverlayFromMarkdown(markdown);
+  const { overlay, warnings, updated, added, runtimeOnlyModelIds } = buildOverlayFromMarkdown(
+    markdown,
+    getBundledModelPricingCatalog(),
+    asOf,
+  );
   const syncedAt = Date.now();
   const saved: PricingCatalogOverlay = { syncedAt, sourceUrl, catalog: overlay, runtimeOnlyModelIds };
 

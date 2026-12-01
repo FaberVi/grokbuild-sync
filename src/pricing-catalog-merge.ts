@@ -16,6 +16,19 @@ function normalizeDisplayName(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
+export function brandCatalogDisplayName(name: string): string {
+  return name.replace(/^Cursor\s+/i, "");
+}
+
+export function brandCatalogProvider(provider: string): string {
+  return provider === "Cursor" ? "GrokBuild" : provider;
+}
+
+export function brandCatalogNotes(text: string | undefined): string | undefined {
+  if (!text) return text;
+  return text.replace(/\bCursor\b/g, "GrokBuild").replace(/GrokBuild Grok/g, "Grok");
+}
+
 function mergeRates(base: TokenRatesPerMillion, patch: TokenRatesPerMillion): TokenRatesPerMillion {
   return {
     input: patch.input ?? base.input,
@@ -29,12 +42,12 @@ function mergeRates(base: TokenRatesPerMillion, patch: TokenRatesPerMillion): To
 function mergeModelEntry(base: ModelPricingEntry, patch: ModelPricingEntry): ModelPricingEntry {
   return {
     ...base,
-    displayName: patch.displayName || base.displayName,
-    provider: patch.provider || base.provider,
+    displayName: brandCatalogDisplayName(patch.displayName || base.displayName),
+    provider: brandCatalogProvider(patch.provider || base.provider),
     pool: patch.pool || base.pool,
     rates: mergeRates(base.rates, patch.rates),
     hidden: patch.hidden ?? base.hidden,
-    notes: patch.notes ?? base.notes,
+    notes: brandCatalogNotes(patch.notes ?? base.notes),
     docsUrl: patch.docsUrl ?? base.docsUrl,
     aliases: base.aliases,
     // Overlay from docs updates rates/notes only; aliases and variants stay bundled.
@@ -109,6 +122,9 @@ export function mergeCatalogsWithStats(
     } else {
       models.push({
         ...patch,
+        displayName: brandCatalogDisplayName(patch.displayName),
+        provider: brandCatalogProvider(patch.provider),
+        notes: brandCatalogNotes(patch.notes),
         pool: patch.pool ?? "api",
         aliases: patch.aliases ?? [],
       });

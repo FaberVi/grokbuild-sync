@@ -185,7 +185,7 @@ export async function fetchUsageEvents(opts: FetchUsageEventsOptions = {}): Prom
       complete: false,
       truncated: false,
       totalCovered: false,
-      failureReason: "Cursor authentication token not available",
+      failureReason: "GrokBuild authentication token not available",
     };
   }
 

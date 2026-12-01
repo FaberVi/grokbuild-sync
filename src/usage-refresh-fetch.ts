@@ -73,6 +73,8 @@ export type UsageRefreshHost = {
   statusBarItem: () => vscode.StatusBarItem;
   statusBarContext: () => StatusBarContext;
   publishState: () => void;
+  /** Percentages are on the status bar. Later archive work must not keep the spinner. */
+  settleStatusBar: () => void;
   globalState: () => vscode.Memento;
 };
 
@@ -205,11 +207,12 @@ export async function runEventHistorySync(state: UsageRefreshState, host: UsageR
   }
 }
 
-/** Fetch usage, spend, and the quick event page window, then upsert the archive. */
+/** Fetch usage, and, unless this is a summary pass, spend plus the quick event window. */
 export async function runUpdateUsage(
   force: boolean,
   state: UsageRefreshState,
   host: UsageRefreshHost,
+  scope: "summary" | "full" = "full",
 ): Promise<void> {
   const statusBarItem = host.statusBarItem();
 
@@ -228,6 +231,47 @@ export async function runUpdateUsage(
     const data = dataResult.status === "fulfilled" ? dataResult.value : null;
     if (dataResult.status === "rejected") {
       host.log(`Usage data fetch failed: ${dataResult.reason}`);
+    }
+
+    let usagePayload: UsagePayload | null = null;
+    if (data) {
+      const grokResolved = resolveGrokBotUsageWithCache(
+        host.globalState(),
+        data.grokBotUsage,
+        Date.now(),
+      );
+      let payload = data;
+      if (grokResolved.usage !== data.grokBotUsage) {
+        payload = { ...data, grokBotUsage: grokResolved.usage };
+      }
+      if (grokResolved.stale) {
+        warnings.push(dashboardNotice(t(locale, "warningGrokBotUsageCached")));
+        host.log("Grok Bot weekly meter: using cached value (sand API unavailable)");
+      }
+      usagePayload = payload;
+      const enriched = enrichUsageFromEvents(payload, state.lastEvents ?? [], Date.now());
+      state.lastData = enriched;
+      state.lastError = null;
+      state.lastErrorDetail = null;
+      updateStatusBar(enriched, host.statusBarContext());
+    } else {
+      state.lastError = t(locale, "fetchUsageFailed");
+      state.lastErrorDetail =
+        dataResult.status === "rejected"
+          ? failureMessage(dataResult.reason)
+          : t(locale, "errorDetailUsageDataUnavailable");
+      if (!state.lastData) {
+        statusBarItem.text = `$(warning) ${t(locale, "usageUnavailable")}`;
+        statusBarItem.tooltip = t(locale, "fetchError");
+      } else {
+        updateStatusBar(state.lastData, host.statusBarContext());
+      }
+    }
+    host.settleStatusBar();
+    if (scope === "summary") {
+      state.lastWarnings = warnings;
+      host.publishState();
+      return;
     }
 
     const resetsAt = data?.resetsAt ?? state.lastData?.resetsAt ?? null;
@@ -295,39 +339,10 @@ export async function runUpdateUsage(
     state.lastWarnings = warnings;
     state.lastEventsComplete = eventsComplete;
 
-    if (data) {
-      const grokResolved = resolveGrokBotUsageWithCache(
-        host.globalState(),
-        data.grokBotUsage,
-        Date.now(),
-      );
-      let payload = data;
-      if (grokResolved.usage !== data.grokBotUsage) {
-        payload = { ...data, grokBotUsage: grokResolved.usage };
-      }
-      if (grokResolved.stale) {
-        warnings.push(dashboardNotice(t(locale, "warningGrokBotUsageCached")));
-        host.log("Grok Bot weekly meter: using cached value (sand API unavailable)");
-      }
-
-      const eventsForEnrichment = state.lastEvents ?? [];
-      const enriched = enrichUsageFromEvents(payload, eventsForEnrichment, Date.now());
+    if (usagePayload) {
+      const enriched = enrichUsageFromEvents(usagePayload, state.lastEvents ?? [], Date.now());
       state.lastData = enriched;
-      state.lastError = null;
-      state.lastErrorDetail = null;
       updateStatusBar(enriched, host.statusBarContext());
-    } else {
-      state.lastError = t(locale, "fetchUsageFailed");
-      state.lastErrorDetail =
-        dataResult.status === "rejected"
-          ? failureMessage(dataResult.reason)
-          : t(locale, "errorDetailUsageDataUnavailable");
-      if (!state.lastData) {
-        statusBarItem.text = `$(warning) ${t(locale, "usageUnavailable")}`;
-        statusBarItem.tooltip = t(locale, "fetchError");
-      } else {
-        updateStatusBar(state.lastData, host.statusBarContext());
-      }
     }
 
     host.publishState();
@@ -342,6 +357,7 @@ export async function runUpdateUsage(
     } else if (state.lastData) {
       updateStatusBar(state.lastData, host.statusBarContext());
     }
+    host.settleStatusBar();
     host.publishState();
   } finally {
     state.lastFetchTime = Date.now();

@@ -79,6 +79,27 @@ describe("pricing catalog sync parser", () => {
     expect(catalog.plans.find((plan) => plan.id === "start")?.apiUsageIncluded).toBe(0);
   });
 
+  it("keeps introductory Carbon rates before the dated note and applies them on that day", () => {
+    const markdown = `### Model pricing
+
+| Model | Provider | Input | Cache write | Cache read | Output | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gemini 4 Carbon | Google | $2 | - | $0.10 | $10 | Introductory pricing through November 30, 2026. From December 1, 2026: $4 input, $0.20 cache read, $20 output per 1M tokens |
+`;
+    const bundled = getBundledModelPricingCatalog();
+    const before = buildOverlayFromMarkdown(markdown, bundled, "2026-11-30");
+    const carbonBefore = before.overlay.models.find((entry) => entry.id === "gemini-4-carbon");
+    expect(carbonBefore?.rates).toEqual({ input: 2, cacheWrite: undefined, cacheRead: 0.1, output: 10 });
+
+    const after = buildOverlayFromMarkdown(markdown, bundled, "2026-12-01");
+    const carbonAfter = after.overlay.models.find((entry) => entry.id === "gemini-4-carbon");
+    expect(carbonAfter?.rates.input).toBe(4);
+    expect(carbonAfter?.rates.cacheRead).toBe(0.2);
+    expect(carbonAfter?.rates.output).toBe(20);
+    expect(carbonAfter?.notes).toContain("From December 1, 2026");
+    expect(after.overlay.lastUpdated).toBe("2026-12-01");
+  });
+
   it("builds overlay and merges with bundled catalog", () => {
     const bundled = getBundledModelPricingCatalog();
     const { overlay, updated, added, runtimeOnlyModelIds } = buildOverlayFromMarkdown(
@@ -98,6 +119,39 @@ describe("pricing catalog sync parser", () => {
     const grok46 = catalog.models.find((entry) => entry.id === "grok-4.6");
     expect(grok46?.pool).toBe("firstParty");
     expect(grok46?.rates.input).toBe(2);
+  });
+
+  it("brands a saved overlay that still uses Cursor names", () => {
+    const bundled = getBundledModelPricingCatalog();
+    const { catalog } = mergeCatalogsWithStats(bundled, {
+      lastUpdated: "2026-11-01",
+      models: [
+        {
+          id: "grok-4.6",
+          displayName: "Cursor Grok 4.6",
+          provider: "Cursor",
+          pool: "firstParty",
+          rates: { input: 2, cacheRead: 0.5, output: 6 },
+          notes: "Does not consume Cursor Models. Uses Cursor Grok 4.7 as reference.",
+        },
+        {
+          id: "cursor-only-new",
+          displayName: "Cursor Example",
+          provider: "Cursor",
+          pool: "firstParty",
+          rates: { input: 1, output: 2 },
+          notes: "Cursor only",
+        },
+      ],
+    });
+    const grok = catalog.models.find((entry) => entry.id === "grok-4.6");
+    expect(grok?.displayName).toBe("Grok 4.6");
+    expect(grok?.provider).toBe("GrokBuild");
+    expect(grok?.notes).toBe("Does not consume GrokBuild Models. Uses Grok 4.7 as reference.");
+    const added = catalog.models.find((entry) => entry.id === "cursor-only-new");
+    expect(added?.displayName).toBe("Example");
+    expect(added?.provider).toBe("GrokBuild");
+    expect(added?.notes).toBe("GrokBuild only");
   });
 
   it("applies runtime overlay without changing bundled aliases", () => {

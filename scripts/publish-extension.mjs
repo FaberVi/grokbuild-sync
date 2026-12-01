@@ -14,7 +14,7 @@ if (target === "ovsx") {
   if (!token) {
     throw new Error("OPEN_VSX_TOKEN is not set");
   }
-  execSync(`bunx ovsx publish "build/cursor-usage-${version}.vsix" -p "${token}"`, {
+  execSync(`bunx ovsx publish "build/grokbuild-sync-${version}.vsix" -p "${token}"`, {
     cwd: root,
     stdio: "inherit",
   });
@@ -27,7 +27,7 @@ if (target === "vsm") {
     throw new Error("VSCE_PAT is not set");
   }
   execSync(
-    `bunx @vscode/vsce publish --packagePath "build/cursor-usage-auto-${version}.vsix" -p "${token}"`,
+    `bunx @vscode/vsce publish --packagePath "build/grokbuild-sync-auto-${version}.vsix" -p "${token}"`,
     { cwd: root, stdio: "inherit" },
   );
   return;

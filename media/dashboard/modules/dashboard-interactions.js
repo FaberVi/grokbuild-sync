@@ -332,7 +332,7 @@ window.addEventListener("message", (event) => {
   } else if (msg.type === "pricingSyncLoading") {
     if (ui.pricingRefreshBtn) {
       ui.pricingRefreshBtn.disabled = !!msg.on;
-      ui.pricingRefreshBtn.textContent = msg.on ? t("pricingRefreshing") : t("pricingRefreshFromCursor");
+      ui.pricingRefreshBtn.textContent = msg.on ? t("pricingRefreshing") : t("pricingRefreshFromGrokBuild");
     }
   } else if (msg.type === "pricingSyncStatus") {
     if (!ui.pricingSyncStatus) return;

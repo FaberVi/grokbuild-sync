@@ -4,6 +4,7 @@ import {
   type UsageEvent,
 } from "./cursor-api";
 import { normalizeUsageEventRequests } from "./cursor-usage-parsing";
+import { readGrokbuildSetting } from "./extension-settings";
 import { DashboardPanel, OPEN_DASHBOARD_COMMAND } from "./dashboard-panel";
 import { buildConversationTitleMap } from "./conversation-titles";
 import { CONVERSATION_PREVIEW_KEY } from "./dashboard-locale";
@@ -73,6 +74,9 @@ let storedEventCount = 0;
 let grokBotStoredEventCount = 0;
 let pricingCatalogStore: PricingCatalogStore | null = null;
 let refreshBusyDepth = 0;
+let statusBarSettled = false;
+let queuedSummary = false;
+let queuedFull = false;
 
 const DEBOUNCE_MS = 30_000;
 
@@ -80,6 +84,11 @@ export type UpdateUsageOptions = {
   force?: boolean;
   /** Full retained-window / 100-page event store sync (background; skips usage API refetch). */
   fullEventSync?: boolean;
+  /**
+   * summary paints status-bar percentages only.
+   * full also loads events, spend, and the local archive. Default full.
+   */
+  scope?: "summary" | "full";
 };
 
 export function initExtensionRefresh(
@@ -110,17 +119,14 @@ export function log(msg: string): void {
 }
 
 export function getConfig(): StatusBarConfig & { pollInterval: number; quotaAwareEventDisplay: boolean } {
-  const cfg = vscode.workspace.getConfiguration("cursorUsage");
-  const modelBreakdownSortBy = cfg.get<StatusBarConfig["modelBreakdownSortBy"]>("modelBreakdownSortBy", "tokens");
-  const modelBreakdownSortOrder = cfg.get<StatusBarConfig["modelBreakdownSortOrder"]>("modelBreakdownSortOrder", "desc");
   return {
-    pollInterval: cfg.get<number>("pollInterval", 5),
-    minimalMode: cfg.get<boolean>("minimalMode", false),
-    usageDuration: cfg.get<string>("usageDuration", "billingCycle"),
-    modelBreakdownSortBy,
-    modelBreakdownSortOrder,
-    excludeZeroTokenModels: cfg.get<boolean>("excludeZeroTokenModels", false),
-    quotaAwareEventDisplay: cfg.get<boolean>("quotaAwareEventDisplay", true),
+    pollInterval: readGrokbuildSetting<number>("pollInterval", 5),
+    minimalMode: readGrokbuildSetting<boolean>("minimalMode", false),
+    usageDuration: readGrokbuildSetting<string>("usageDuration", "billingCycle"),
+    modelBreakdownSortBy: readGrokbuildSetting<StatusBarConfig["modelBreakdownSortBy"]>("modelBreakdownSortBy", "tokens"),
+    modelBreakdownSortOrder: readGrokbuildSetting<StatusBarConfig["modelBreakdownSortOrder"]>("modelBreakdownSortOrder", "desc"),
+    excludeZeroTokenModels: readGrokbuildSetting<boolean>("excludeZeroTokenModels", false),
+    quotaAwareEventDisplay: readGrokbuildSetting<boolean>("quotaAwareEventDisplay", true),
   };
 }
 
@@ -128,12 +134,16 @@ function getCooldownMs(): number {
   return getConfig().pollInterval * 60_000;
 }
 
+function backgroundRefreshScope(): "summary" | "full" {
+  return DashboardPanel.currentPanel ? "full" : "summary";
+}
+
 export function scheduleRefresh(): void {
   if (debounceTimer) clearTimeout(debounceTimer);
   debounceTimer = setTimeout(() => {
     debounceTimer = undefined;
     if (Date.now() - usageState.lastFetchTime >= getCooldownMs()) {
-      updateUsage();
+      void updateUsage({ scope: backgroundRefreshScope() });
     }
   }, DEBOUNCE_MS);
 }
@@ -143,7 +153,7 @@ export function refreshOnFocus(state: vscode.WindowState): void {
   syncStatusBarRefreshIcon();
   DashboardPanel.currentPanel?.replayRefreshLoading();
   if (Date.now() - usageState.lastFetchTime >= getCooldownMs()) {
-    updateUsage();
+    void updateUsage({ scope: backgroundRefreshScope() });
   }
 }
 
@@ -257,7 +267,7 @@ function buildStatusBarContext(): StatusBarContext {
     lastEvents: usageState.lastEvents,
     lastDailySpend: usageState.lastDailySpend,
     getDashboardEventFilter: DashboardPanel.getDashboardEventFilter,
-    refreshing: refreshBusyDepth > 0,
+    refreshing: refreshBusyDepth > 0 && !statusBarSettled,
     eventsComplete: usageState.lastEventsComplete,
   };
 }
@@ -277,6 +287,10 @@ function usageRefreshHost(): UsageRefreshHost {
     locale: getLocale,
     statusBarItem: () => statusBarItem,
     statusBarContext: buildStatusBarContext,
+    settleStatusBar: () => {
+      statusBarSettled = true;
+      syncStatusBarRefreshIcon();
+    },
     publishState: () => {
       try {
         DashboardPanel.currentPanel?.postState(getDashboardState());
@@ -321,13 +335,14 @@ function applyStatusBarRefreshingVisual(): void {
 function beginRefreshBusy(): void {
   refreshBusyDepth += 1;
   if (refreshBusyDepth === 1) {
+    statusBarSettled = false;
     setRefreshButtonBusy(true);
     applyStatusBarRefreshingVisual();
   }
 }
 
 function syncStatusBarRefreshIcon(): void {
-  if (refreshBusyDepth > 0) {
+  if (refreshBusyDepth > 0 && !statusBarSettled) {
     applyStatusBarRefreshingVisual();
     return;
   }
@@ -363,18 +378,26 @@ export async function updateUsage(opts?: UpdateUsageOptions): Promise<void> {
   }
 }
 
+function refreshScope(opts?: UpdateUsageOptions): "summary" | "full" {
+  return opts?.scope ?? "full";
+}
+
 async function runUpdateUsageCycle(opts?: UpdateUsageOptions): Promise<boolean> {
   const force = opts?.force ?? false;
   const fullEventSync = opts?.fullEventSync ?? false;
+  const scope = refreshScope(opts);
   if (fetchPromise) {
-    if (!force && !fullEventSync) {
-      queuedNonForce = true;
-      return false;
-    }
-    if (force && !fullEventSync) {
-      queuedForce = true;
-    } else if (fullEventSync) {
+    if (fullEventSync) {
       markBackgroundEventSyncPending();
+    } else if (force) {
+      queuedForce = true;
+      queuedSummary = false;
+    } else if (scope === "summary") {
+      if (!queuedForce && !queuedNonForce && !queuedFull) queuedSummary = true;
+    } else {
+      queuedNonForce = true;
+      queuedFull = true;
+      queuedSummary = false;
     }
     await fetchPromise;
     while (fetchPromise) {
@@ -384,7 +407,9 @@ async function runUpdateUsageCycle(opts?: UpdateUsageOptions): Promise<boolean> 
   }
 
   const host = usageRefreshHost();
-  const run = fullEventSync ? runEventHistorySync(usageState, host) : runUpdateUsage(force, usageState, host);
+  const run = fullEventSync
+    ? runEventHistorySync(usageState, host)
+    : runUpdateUsage(force, usageState, host, scope);
   fetchPromise = run;
   try {
     await run;
@@ -397,15 +422,24 @@ async function runUpdateUsageCycle(opts?: UpdateUsageOptions): Promise<boolean> 
   if (queuedForce) {
     queuedForce = false;
     queuedNonForce = false;
-    await updateUsage({ force: true });
+    queuedFull = false;
+    queuedSummary = false;
+    await updateUsage({ force: true, scope: "full" });
     return false;
   }
-  if (queuedNonForce) {
+  if (queuedNonForce || queuedFull) {
     queuedNonForce = false;
-    await updateUsage();
+    queuedFull = false;
+    queuedSummary = false;
+    await updateUsage({ scope: "full" });
     return false;
   }
-  if ((force || usageState.quickFetchTruncated) && !fullEventSync) {
+  if (queuedSummary) {
+    queuedSummary = false;
+    await updateUsage({ scope: "summary" });
+    return false;
+  }
+  if (scope === "full" && (force || usageState.quickFetchTruncated) && !fullEventSync) {
     usageState.quickFetchTruncated = false;
     return true;
   }
@@ -506,6 +540,9 @@ export function cleanupExtensionRefresh(): Promise<void> {
   fetchPromise = null;
   queuedNonForce = false;
   queuedForce = false;
+  queuedSummary = false;
+  queuedFull = false;
+  statusBarSettled = false;
   clearBackgroundEventSyncPending();
   usageState.eventHistorySyncInProgress = false;
   usageState.quickFetchTruncated = false;

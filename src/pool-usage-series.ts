@@ -69,7 +69,7 @@ export function formatPoolDayLabel(dayMs: number): string {
   });
 }
 
-/** Grok Bot rows bill to the separate weekly allowance, not monthly Cursor Models / API pools. */
+/** Grok Bot rows bill to the separate weekly allowance, not monthly GrokBuild model / API pools. */
 export function isGrokBotUsageModel(modelId: string): boolean {
   const normalized = modelId.trim().toLowerCase();
   if (normalized.startsWith("grok-bot")) return true;
@@ -82,7 +82,7 @@ export function countsTowardCursorMonthlyPools(event: UsageEvent): boolean {
   return !isGrokBotUsageModel(event.model);
 }
 
-/** Included spend for Cursor first-party models (Auto, Composer 2.5, Cursor Grok). */
+/** Included spend for GrokBuild first-party models (Auto, Composer 2.5, Grok). */
 export function isAutoPoolEvent(event: UsageEvent): boolean {
   if (isGrokBotUsageModel(event.model)) return false;
   const entry = resolveModelPricing(event.model);
