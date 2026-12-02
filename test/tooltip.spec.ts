@@ -65,7 +65,7 @@ describe("buildUsageOverviewMarkdown", () => {
     expect(markdown).toContain("<strong>500 / 500</strong>");
     expect(markdown).toContain("<strong>$66.89</strong>");
     expect(markdown).toContain("<bar:1.00>");
-    expect(markdown).toContain("<tr><td><bar:1.00></td><td><sub>Unlimited</sub></td></tr>");
+    expect(markdown).toContain("<tr><td style=\"padding:0;line-height:1.2;vertical-align:middle;\"><bar:1.00></td>");
     expect(markdown.match(/<table/g)?.length).toBe(1);
     expect(markdown).not.toContain("width=\"49%\"");
     expect(markdown).not.toContain("100% used");

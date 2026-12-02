@@ -18,6 +18,7 @@ import {
 } from "./dashboard-ui-state";
 import { normalizeUsageDuration, resolveConfiguredUsageDuration, syncUsageDurationToSettings } from "./duration-options";
 import { readGrokbuildSetting } from "./extension-settings";
+import { EXTENSION_DISPLAY_NAME } from "./extension-display-name";
 import type { UsageDuration } from "./model-breakdown";
 import type { DashboardState, UsageFilter } from "./dashboard-state";
 import type { UpdateUsageOptions } from "./extension-refresh";
@@ -72,7 +73,7 @@ export class DashboardPanel {
 
     const panel = vscode.window.createWebviewPanel(
       "grokbuildSyncDashboard",
-      "GrokBuild-Sync",
+      EXTENSION_DISPLAY_NAME,
       vscode.ViewColumn.Active,
       {
         enableScripts: true,

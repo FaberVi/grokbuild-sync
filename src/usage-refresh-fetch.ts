@@ -14,7 +14,8 @@ import { invalidateSetupCache } from "./cursor-setup-cache";
 import type { DashboardLocale } from "./dashboard-locale";
 import { refreshEurPerUsd } from "./eur-usd-rate";
 import { resolveGrokBotUsageWithCache } from "./grok-bot-usage-cache";
-import { t } from "./i18n";
+import { EXTENSION_DISPLAY_NAME } from "./extension-display-name";
+import { t, tf } from "./i18n";
 import { updateStatusBar } from "./status-bar-content";
 import type { UsageEventStoreApi } from "./db-worker-client";
 
@@ -259,7 +260,7 @@ export async function runUpdateUsage(
       state.lastErrorDetail =
         dataResult.status === "rejected"
           ? failureMessage(dataResult.reason)
-          : t(locale, "errorDetailUsageDataUnavailable");
+          : tf(locale, "errorDetailUsageDataUnavailable", { name: EXTENSION_DISPLAY_NAME });
       if (!state.lastData) {
         statusBarItem.text = `$(warning) ${t(locale, "usageUnavailable")}`;
         statusBarItem.tooltip = t(locale, "fetchError");
@@ -269,6 +270,16 @@ export async function runUpdateUsage(
     }
     host.settleStatusBar();
     if (scope === "summary") {
+      if (!state.lastEvents && state.lastData) {
+        try {
+          const cutoffMs = eventRetentionCutoffMs(now, state.lastData.resetsAt ?? null);
+          state.lastEvents = await host.loadStoredEvents(cutoffMs);
+          updateStatusBar(state.lastData, host.statusBarContext());
+        } catch (err: unknown) {
+          const detail = err instanceof Error ? err.message : String(err);
+          host.log(`Summary tooltip could not read stored events: ${detail}`);
+        }
+      }
       state.lastWarnings = warnings;
       host.publishState();
       return;

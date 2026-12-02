@@ -10,6 +10,18 @@ type ProgressBarRenderer = {
   html: (ratio: number) => string;
 };
 
+const SECTION = 'colspan="2"';
+
+function poolMetricRow(label: string, caption: string, barHtml: string, trailing = ""): string {
+  const tail = trailing ? `&nbsp;&nbsp;&nbsp;${trailing}` : "";
+  return [
+    `  <tr>`,
+    `    <td valign="middle"><sub>${label}</sub>&nbsp;&nbsp;</td>`,
+    `    <td valign="middle"><sub>${caption}&nbsp;&nbsp;&nbsp;&nbsp;${barHtml}${tail}</sub></td>`,
+    `  </tr>`,
+  ].join("\n");
+}
+
 function formatPercent(value: number): string {
   const rounded = Math.round(value * 10) / 10;
   return Number.isInteger(rounded) ? `${rounded}` : rounded.toFixed(1);
@@ -68,12 +80,7 @@ export function buildPoolUsageMarkdown(
       target != null
         ? `${usedText}% / ${formatPercent(target)}% ${t(locale, "poolTargetShort")}`
         : `${usedText}%`;
-    return [
-      `  <tr>`,
-      `    <td width="18%"><sub>${label}</sub></td>`,
-      `    <td><sub>${sub}</sub> ${renderProgressBar.html(ratio)}</td>`,
-      `  </tr>`,
-    ].join("\n");
+    return poolMetricRow(label, sub, renderProgressBar.html(ratio));
   });
 
   const intro = recommended
@@ -81,13 +88,12 @@ export function buildPoolUsageMarkdown(
     : t(locale, "includedPool");
 
   return [
-    `<table width="100%" cellspacing="0" cellpadding="0">`,
-    `  <tr><td colspan="2"><sub>${t(locale, "includedPool")}</sub></td></tr>`,
-    `  <tr><td colspan="2"><strong>${tf(locale, "totalUsed", { pct: formatPercent(poolUsage.totalPercentUsed) })}</strong></td></tr>`,
-    `  <tr><td colspan="2"><sub>${intro}</sub></td></tr>`,
+    `<table cellspacing="0" cellpadding="3">`,
+    `  <tr><td ${SECTION}><sub>${t(locale, "includedPool")}</sub></td></tr>`,
+    `  <tr><td ${SECTION}><strong>${tf(locale, "totalUsed", { pct: formatPercent(poolUsage.totalPercentUsed) })}</strong></td></tr>`,
+    `  <tr><td ${SECTION}><sub>${intro}</sub></td></tr>`,
     bodyRows.join("\n"),
     `</table>`,
-    ``,
   ].join("\n");
 }
 
@@ -97,15 +103,12 @@ export function buildGrokBotUsageMarkdown(
   locale: DashboardLocale,
 ): string {
   const ratio = Math.min(Math.max(grokBotUsage.percentUsed / 100, 0), 1);
+  const sub = tf(locale, "grokBotWeeklyUsed", { pct: formatPercent(grokBotUsage.percentUsed) });
   return [
-    `<table width="100%" cellspacing="0" cellpadding="0">`,
-    `  <tr><td colspan="2"><sub>${t(locale, "grokBotWeekly")}</sub></td></tr>`,
-    `  <tr>`,
-    `    <td width="18%"><sub>${t(locale, "grokBotWeekly")}</sub></td>`,
-    `    <td><sub>${tf(locale, "grokBotWeeklyUsed", { pct: formatPercent(grokBotUsage.percentUsed) })}</sub> ${renderProgressBar.html(ratio)}</td>`,
-    `  </tr>`,
+    `<table cellspacing="0" cellpadding="3">`,
+    `  <tr><td ${SECTION}><sub>${t(locale, "grokBotWeekly")}</sub></td></tr>`,
+    poolMetricRow("", sub, renderProgressBar.html(ratio)),
     `</table>`,
-    ``,
   ].join("\n");
 }
 
@@ -128,22 +131,18 @@ export function buildPoolTodayPaceMarkdown(
       : pace.allowance > 0
         ? Math.min(pace.used / pace.allowance, 1)
         : 0;
-    rows.push(
-      `  <tr>`,
-      `    <td width="18%"><sub>${label}</sub></td>`,
-      `    <td><sub>${tf(locale, "budgetPct", { pct: formatPercent(pace.allowance) })}</sub> ${renderProgressBar.html(usedRatio)} <sub>${formatBudgetStatus(pace, locale)}</sub></td>`,
-      `  </tr>`,
-    );
+    const budgetSub = tf(locale, "budgetPct", { pct: formatPercent(pace.allowance) });
+    const statusSub = formatBudgetStatus(pace, locale);
+    rows.push(poolMetricRow(label, budgetSub, renderProgressBar.html(usedRatio), statusSub));
   }
 
   return [
-    `<table width="100%" cellspacing="0" cellpadding="0">`,
-    `  <tr><td colspan="2"><sub>${t(locale, "dailyBudget")}</sub></td></tr>`,
-    `  <tr><td colspan="2"><sub>${t(locale, "evenSpreadUntilReset")}</sub></td></tr>`,
-    `  <tr><td colspan="2"><sub>${formatDailyBudgetResetCountdown(locale)}</sub></td></tr>`,
+    `<table cellspacing="0" cellpadding="3">`,
+    `  <tr><td ${SECTION}><sub>${t(locale, "dailyBudget")}</sub></td></tr>`,
+    `  <tr><td ${SECTION}><sub>${t(locale, "evenSpreadUntilReset")}</sub></td></tr>`,
+    `  <tr><td ${SECTION}><sub>${formatDailyBudgetResetCountdown(locale)}</sub></td></tr>`,
     ...rows,
     `</table>`,
-    ``,
   ].join("\n");
 }
 

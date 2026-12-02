@@ -1,5 +1,6 @@
 import type { UsageDuration } from "./model-breakdown";
 import type { DashboardLocale } from "./dashboard-locale";
+import { EXTENSION_DISPLAY_NAME } from "./extension-display-name";
 
 export function getDateLocale(locale: DashboardLocale): string {
   return locale === "it" ? "it-IT" : "en-US";
@@ -7,7 +8,7 @@ export function getDateLocale(locale: DashboardLocale): string {
 
 const MESSAGES = {
   en: {
-    title: "GrokBuild-Sync",
+    title: EXTENSION_DISPLAY_NAME,
     included: "Included",
     onDemand: "On-demand",
     unlimited: "Unlimited",
@@ -32,6 +33,7 @@ const MESSAGES = {
     dailyBudgetResetInMinutes: "Resets in {minutes}m ({time})",
     dailyBudgetResetNow: "Resetting now ({time})",
     usageByModel: "Usage by Model",
+    showUsageByModel: "Show usage by model",
     change: "Change",
     duration1d: "Today",
     duration7d: "7 days",
@@ -55,18 +57,18 @@ const MESSAGES = {
     warningGrokBotUsageCached:
       "Weekly Grok pool meter is from cache — GrokBuild get-sand-usage-status is temporarily unavailable.",
     showLogs: "Show Logs",
-    usageUnavailableDetail: "GrokBuild-Sync unavailable: {error}",
+    usageUnavailableDetail: "{name} unavailable: {error}",
     usageNotAvailableYet: "GrokBuild usage data is not available yet.",
-    pricingSyncProgress: "GrokBuild-Sync: syncing pricing catalog…",
+    pricingSyncProgress: "{name}: syncing pricing catalog…",
     pricingSyncSuccess: "Pricing catalog updated ({updated} models refreshed, {added} new).",
     pricingSyncFailed: "Pricing catalog sync failed: {error}",
     fetchUsageFailed: "Could not fetch usage data",
     errorDetailUsageDataUnavailable:
-      "GrokBuild could not load usage (sign-in, account setup, or API unavailable). See the Output panel “GrokBuild-Sync” for request logs.",
+      "GrokBuild could not load usage (sign-in, account setup, or API unavailable). See the Output panel “{name}” for request logs.",
     statusBarUsage: "Usage",
   },
   it: {
-    title: "GrokBuild-Sync",
+    title: EXTENSION_DISPLAY_NAME,
     included: "Incluso",
     onDemand: "On-Demand",
     unlimited: "Illimitato",
@@ -91,6 +93,7 @@ const MESSAGES = {
     dailyBudgetResetInMinutes: "Reset tra {minutes}m ({time})",
     dailyBudgetResetNow: "Reset in corso ({time})",
     usageByModel: "Utilizzo per modello",
+    showUsageByModel: "Mostra utilizzo per modello",
     change: "Modifica",
     duration1d: "Oggi",
     duration7d: "Ultimi 7 giorni",
@@ -114,14 +117,14 @@ const MESSAGES = {
     warningGrokBotUsageCached:
       "Pool Grok settimanale da cache — get-sand-usage-status di GrokBuild non è momentaneamente disponibile.",
     showLogs: "Mostra log",
-    usageUnavailableDetail: "GrokBuild-Sync non disponibile: {error}",
+    usageUnavailableDetail: "{name} non disponibile: {error}",
     usageNotAvailableYet: "I dati di utilizzo GrokBuild non sono ancora disponibili.",
-    pricingSyncProgress: "GrokBuild-Sync: sincronizzazione catalogo prezzi…",
+    pricingSyncProgress: "{name}: sincronizzazione catalogo prezzi…",
     pricingSyncSuccess: "Catalogo prezzi aggiornato ({updated} modelli aggiornati, {added} nuovi).",
     pricingSyncFailed: "Sincronizzazione catalogo prezzi non riuscita: {error}",
     fetchUsageFailed: "Impossibile recuperare i dati di utilizzo",
     errorDetailUsageDataUnavailable:
-      "GrokBuild non ha potuto caricare l'utilizzo (accesso, configurazione account o API non disponibile). Controlla il pannello Output “GrokBuild-Sync” per i log delle richieste.",
+      "GrokBuild non ha potuto caricare l'utilizzo (accesso, configurazione account o API non disponibile). Controlla il pannello Output “{name}” per i log delle richieste.",
     statusBarUsage: "Utilizzo",
   },
 } as const;

@@ -4,6 +4,7 @@ import { resolveConfiguredUsageDuration } from "./duration-options";
 import { DashboardPanel, OPEN_DASHBOARD_COMMAND } from "./dashboard-panel";
 import { getDashboardLocale } from "./dashboard-locale-state";
 import { readGrokbuildSetting, grokbuildSettingChanged } from "./extension-settings";
+import { EXTENSION_DISPLAY_NAME } from "./extension-display-name";
 import { OPEN_DURATION_SETTING_COMMAND } from "./tooltip";
 import { t, tf } from "./i18n";
 import {
@@ -22,7 +23,7 @@ import {
 } from "./extension-refresh";
 
 export function activate(context: vscode.ExtensionContext) {
-  const outputChannel = vscode.window.createOutputChannel("GrokBuild-Sync");
+  const outputChannel = vscode.window.createOutputChannel(EXTENSION_DISPLAY_NAME);
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   statusBarItem.command = OPEN_DASHBOARD_COMMAND;
   statusBarItem.text = `$(loading~spin) ${t(getDashboardLocale(context), "statusBarUsage")}`;
@@ -41,7 +42,7 @@ export function activate(context: vscode.ExtensionContext) {
       const result = await vscode.window.withProgress(
         {
           location: vscode.ProgressLocation.Notification,
-          title: t(locale, "pricingSyncProgress"),
+          title: tf(locale, "pricingSyncProgress", { name: EXTENSION_DISPLAY_NAME }),
           cancellable: false,
         },
         () => refreshPricingCatalog(),

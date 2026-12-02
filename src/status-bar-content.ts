@@ -26,7 +26,7 @@ import { isIncludedQuotaExhausted, shouldShowPremiumRequestsQuota } from "./usag
 import { resolveConfiguredUsageDuration } from "./duration-options";
 import {
   escapeHtml,
-  progressBarHtml,
+  progressBarHtmlInTooltip,
   progressBarMarkdown,
   segmentedProgressBarHtml,
   summaryDividerHtml,
@@ -56,6 +56,13 @@ export type StatusBarContext = {
 
 function statusBarLeadingIcon(refreshing: boolean): string {
   return refreshing ? "$(loading~spin)" : "$(pulse)";
+}
+
+/** Same pixel gap above and below the model disclosure. Image size is kept by the tooltip sanitizer. */
+function tooltipGap(height: number): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1" height="${height}"/>`;
+  const src = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+  return `<div><img src="${src}" width="1" height="${height}" alt="" /></div>`;
 }
 
 function buildModelBreakdownTableMarkdown(
@@ -136,7 +143,11 @@ export function updateStatusBar(data: UsagePayload, ctx: StatusBarContext): void
 
   const tooltip = new vscode.MarkdownString();
   tooltip.isTrusted = {
-    enabledCommands: [OPEN_DASHBOARD_COMMAND, "grokbuild-sync.refresh", OPEN_DURATION_SETTING_COMMAND],
+    enabledCommands: [
+      OPEN_DASHBOARD_COMMAND,
+      "grokbuild-sync.refresh",
+      OPEN_DURATION_SETTING_COMMAND,
+    ],
   };
   tooltip.supportThemeIcons = true;
   tooltip.supportHtml = true;
@@ -147,7 +158,7 @@ export function updateStatusBar(data: UsagePayload, ctx: StatusBarContext): void
     { includedRequests, onDemand, poolUsage: data.poolUsage, grokBotUsage: data.grokBotUsage, resetsAt: data.resetsAt },
     {
       markdown: (ratio) => progressBarMarkdown(ratio, barW),
-      html: (ratio) => progressBarHtml(ratio, barW),
+      html: (ratio) => progressBarHtmlInTooltip(ratio, barW),
       segmentedHtml: (segments) => segmentedProgressBarHtml(segments, barW),
       divider: () => summaryDividerHtml(),
     },
@@ -171,19 +182,24 @@ export function updateStatusBar(data: UsagePayload, ctx: StatusBarContext): void
       usageDuration,
       data.resetsAt,
       Date.now(),
-      ctx.config.modelBreakdownSortBy,
-      ctx.config.modelBreakdownSortOrder,
+      "requests",
+      "desc",
     );
     const filteredModels = filterZeroTokenModels(models, ctx.config.excludeZeroTokenModels);
-    md += `<hr>\n\n`;
-    md += buildUsageByModelHeadingMarkdown(usageDuration, locale);
     const modelTableWidth = barW * 2 + 2;
+    const gap = tooltipGap(4);
+    md += `<hr>\n${gap}\n`;
+    md += `<details style="margin:0">\n<summary>${escapeHtml(t(locale, "showUsageByModel"))}</summary>\n\n`;
+    md += buildUsageByModelHeadingMarkdown(usageDuration, locale);
     md += buildModelBreakdownTableMarkdown(filteredModels, modelTableWidth, locale, currency);
+    md += `</details>\n${gap}\n<hr>\n`;
   }
 
   if (data.resetsAt) {
-    md += `<hr>\n\n`;
-    md += `*${formatResetCountdown(data.resetsAt, locale)}*\n\n`;
+    if (!ctx.lastEvents || ctx.lastEvents.length === 0) {
+      md += `<hr>\n`;
+    }
+    md += `${tooltipGap(8)}\n<span>${formatResetCountdown(data.resetsAt, locale)}</span>\n${tooltipGap(8)}\n`;
   }
 
   md += `<hr>\n\n`;

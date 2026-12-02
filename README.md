@@ -1,18 +1,18 @@
-# GrokBuild-Sync
+# Grok Build Usage (Community)
 
 Community-maintained fork of [cursor-metrics](https://github.com/wrick17/cursor-metrics). See GrokBuild usage in your status bar: included requests, Auto/API pool usage, and on-demand spend, live while you work. Click the status bar item to open a full dashboard inside your editor.
 
-**Current release:** `1.1.0` — **GrokBuild-Sync** rebrand, Gemini 4 Neon/Carbon pricing, lazy dashboard data load, and dependency refresh (`sql.js` 1.17.0, `puppeteer` 25.19.0). Requires **GrokBuild / VS Code 1.128+**.
+**Current release:** `1.1.0` — **Grok Build Usage (Community)** display name, Gemini 4 Neon/Carbon pricing, lazy dashboard data load, and dependency refresh (`sql.js` 1.17.0, `puppeteer` 25.19.0). Requires **GrokBuild / VS Code 1.128+**.
 
-![GrokBuild-Sync extension tooltip](media/extensions-tooltip.png)
+![Grok Build Usage (Community) extension tooltip](media/extensions-tooltip.png)
 
-![GrokBuild-Sync dashboard — Utilizzo](media/extensions-dashboard-usage.png)
+![Grok Build Usage (Community) dashboard — Utilizzo](media/extensions-dashboard-usage.png)
 
-![GrokBuild-Sync dashboard — Pool](media/extensions-dashboard-pools.png)
+![Grok Build Usage (Community) dashboard — Pool](media/extensions-dashboard-pools.png)
 
-![GrokBuild-Sync dashboard — Prezzi](media/extensions-dashboard-pricing.png)
+![Grok Build Usage (Community) dashboard — Prezzi](media/extensions-dashboard-pricing.png)
 
-![GrokBuild-Sync dashboard — Attività](media/extensions-dashboard-activity.png)
+![Grok Build Usage (Community) dashboard — Attività](media/extensions-dashboard-activity.png)
 
 ## What you get
 
@@ -51,10 +51,10 @@ Screenshots above use Italian (IT) and EUR; regenerate with `bun run screenshots
 
 ## Commands
 
-- `GrokBuild-Sync: Open Dashboard` — open the in-editor dashboard.
-- `GrokBuild-Sync: Show Details` — show a quick usage summary message.
-- `GrokBuild-Sync: Refresh` — force a refresh immediately.
-- `GrokBuild-Sync: Refresh Pricing Catalog` — fetch official model rates and merge them into the local catalog.
+- `Grok Build Usage (Community): Open Dashboard` — open the in-editor dashboard.
+- `Grok Build Usage (Community): Show Details` — show a quick usage summary message.
+- `Grok Build Usage (Community): Refresh` — force a refresh immediately.
+- `Grok Build Usage (Community): Refresh Pricing Catalog` — fetch official model rates and merge them into the local catalog.
 
 ## Settings
 
@@ -131,7 +131,7 @@ bun run build      # one-off production build
 bun test --isolate  # run tests
 ```
 
-Press **F5** in VS Code/GrokBuild with the **Run GrokBuild-Sync Extension** launch config to debug in an Extension Development Host.
+Press **F5** in VS Code/GrokBuild with the **Run Grok Build Usage (Community) Extension** launch config to debug in an Extension Development Host.
 
 The production build:
 
@@ -145,34 +145,27 @@ The extension is published under two package IDs on different marketplaces:
 
 | Marketplace | Package ID | VSIX filename | Script |
 |-------------|------------|---------------|--------|
-| [Open VSX](https://open-vsx.org/) | `cursor-usage` | `build/cursor-usage-<version>.vsix` | `bun run package` |
-| [Visual Studio Marketplace](https://marketplace.visualstudio.com/) | `grokbuild-sync-auto` | `build/grokbuild-sync-auto-<version>.vsix` | `bun run package:vsm` |
+| [Open VSX](https://open-vsx.org/) | `cursor-usage` | `build/grok-build-usage-<version>.vsix` | `bun run package` |
+| [Visual Studio Marketplace](https://marketplace.visualstudio.com/) | `grokbuild-sync-auto` | `build/grokbuild-sync-auto-<version>.vsix` | `bun run package:vsm` (only if you publish there) |
 
-The repo `package.json` uses `name: grokbuild-sync` for development. Marketplace builds stage copies with different ids so updates hit the right listing:
+The **filename** follows `displayName`; the **id inside the VSIX** stays `cursor-usage` on Open VSX so the existing listing still updates. The repo `package.json` uses `name: grokbuild-sync` for development.
 
-- Open VSX keeps the historical id `cursor-usage` while `displayName` stays **GrokBuild-Sync** (`scripts/prepare-ovsx-package.mjs`).
-- VS Marketplace uses `grokbuild-sync-auto` (`scripts/prepare-vsm-package.mjs`) so it can coexist with other listings.
+**One VSIX for normal use** — run only `bun run package`. That is the artifact for Open VSX and local install.
 
-Create the Open VSX artifact:
+**Second VSIX** — run `bun run package:vsm` only when you publish to the Visual Studio Marketplace (different internal id `grokbuild-sync-auto`). You do not need both in `build/` for day-to-day work.
 
 ```bash
 bun run package
-```
-
-Create the Visual Studio Marketplace artifact:
-
-```bash
-bun run package:vsm
 ```
 
 Install a VSIX locally for smoke testing:
 
 ```bash
 # GrokBuild
-cursor --install-extension build/cursor-usage-<version>.vsix
+cursor --install-extension build/grok-build-usage-<version>.vsix
 
 # VS Code
-code --install-extension build/cursor-usage-<version>.vsix
+code --install-extension build/grok-build-usage-<version>.vsix
 ```
 
 Replace `<version>` with the value in `package.json` (e.g. `1.1.0`).
@@ -247,7 +240,7 @@ If you prefer not to use the npm scripts:
 
 ```bash
 bunx @vscode/vsce publish --packagePath build/grokbuild-sync-auto-<version>.vsix -p "$VSCE_PAT"
-bunx ovsx publish build/cursor-usage-<version>.vsix -p "$OPEN_VSX_TOKEN"
+bunx ovsx publish build/grok-build-usage-<version>.vsix -p "$OPEN_VSX_TOKEN"
 ```
 
 ## Authors & maintainers

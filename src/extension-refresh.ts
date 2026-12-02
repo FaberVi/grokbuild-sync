@@ -24,6 +24,7 @@ import {
 } from "./db-worker-client";
 import { usageEventFingerprint } from "./usage-event-fingerprint";
 import { updateStatusBar, type StatusBarConfig, type StatusBarContext } from "./status-bar-content";
+import { EXTENSION_DISPLAY_NAME } from "./extension-display-name";
 import {
   clearBackgroundEventSyncPending,
   markBackgroundEventSyncPending,
@@ -456,7 +457,7 @@ export async function showDetails(): Promise<void> {
     const items: string[] = [refreshLabel, openLabel, logsLabel];
     const action = await vscode.window.showWarningMessage(
       usageState.lastError
-        ? tf(locale, "usageUnavailableDetail", { error: usageState.lastError })
+        ? tf(locale, "usageUnavailableDetail", { error: usageState.lastError, name: EXTENSION_DISPLAY_NAME })
         : t(locale, "usageNotAvailableYet"),
       ...items,
     );

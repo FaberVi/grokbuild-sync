@@ -1,6 +1,6 @@
 {
   "name": "grokbuild-sync",
-  "displayName": "GrokBuild-Sync",
+  "displayName": "Grok Build Usage (Community)",
   "description": "Shows your GrokBuild usage (included requests and on-demand spend) in the status bar",
   "version": "1.1.0",
   "publisher": "fabervi",
@@ -25,23 +25,23 @@
     "commands": [
       {
         "command": "grokbuild-sync.showDetails",
-        "title": "GrokBuild-Sync: Show Details"
+        "title": "Grok Build Usage (Community): Show Details"
       },
       {
         "command": "grokbuild-sync.refresh",
-        "title": "GrokBuild-Sync: Refresh"
+        "title": "Grok Build Usage (Community): Refresh"
       },
       {
         "command": "grokbuild-sync.refreshPricingCatalog",
-        "title": "GrokBuild-Sync: Refresh Pricing Catalog"
+        "title": "Grok Build Usage (Community): Refresh Pricing Catalog"
       },
       {
         "command": "grokbuild-sync.openDashboard",
-        "title": "GrokBuild-Sync: Open Dashboard"
+        "title": "Grok Build Usage (Community): Open Dashboard"
       }
     ],
     "configuration": {
-      "title": "GrokBuild-Sync",
+      "title": "Grok Build Usage (Community)",
       "properties": {
         "grokbuildSync.pollInterval": {
           "type": "number",

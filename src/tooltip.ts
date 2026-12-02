@@ -50,7 +50,7 @@ function buildSummaryTable(columns: SummaryColumn[], renderProgressBar: Progress
     `<table width="100%" cellspacing="0" cellpadding="0">`,
     `  <tr><td><sub>${columns[0]!.label}</sub></td><td width="2%" rowspan="3" valign="top">${renderProgressBar.divider()}</td><td><sub>${columns[1]!.label}</sub></td></tr>`,
     `  <tr><td><strong>${columns[0]!.value}</strong></td><td><strong>${columns[1]!.value}</strong></td></tr>`,
-    `  <tr><td>${columns[0]!.footer}</td><td>${columns[1]!.footer}</td></tr>`,
+    `  <tr><td style="padding:0;line-height:1.2;vertical-align:middle;">${columns[0]!.footer}</td><td style="padding:0;line-height:1.2;vertical-align:middle;">${columns[1]!.footer}</td></tr>`,
     `</table>`,
     ``,
   ].join("\n");

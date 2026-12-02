@@ -32,7 +32,12 @@ export function progressBarMarkdown(ratio: number, barWidth = 220): string {
 }
 
 export function progressBarHtml(ratio: number, barWidth = 220): string {
-  return `<img src="${progressBarDataUri(ratio, barWidth)}" width="${barWidth}" height="10" />`;
+  return `<img src="${progressBarDataUri(ratio, barWidth)}" width="${barWidth}" height="10" alt="" />`;
+}
+
+/** Inline bar for HTML tooltips, dropped to the same line as the surrounding subscript text. */
+export function progressBarHtmlInTooltip(ratio: number, barWidth = 220): string {
+  return `<img src="${progressBarDataUri(ratio, barWidth)}" width="${barWidth}" height="10" alt="" align="absmiddle" />`;
 }
 
 export function segmentedProgressBarDataUri(
@@ -66,7 +71,7 @@ export function segmentedProgressBarHtml(
   segments: Array<{ ratio: number; opacity: number }>,
   barWidth = 220,
 ): string {
-  return `<img src="${segmentedProgressBarDataUri(segments, barWidth)}" width="${barWidth}" height="10" />`;
+  return `<img src="${segmentedProgressBarDataUri(segments, barWidth)}" width="${barWidth}" height="10" alt="" />`;
 }
 
 export function escapeHtml(value: string): string {

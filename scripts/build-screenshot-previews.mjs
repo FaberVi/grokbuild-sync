@@ -226,7 +226,7 @@ const tooltipHtml = `<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title>GrokBuild-Sync Tooltip Preview</title>
+  <title>Grok Build Usage (Community) Tooltip Preview</title>
   <style>
     body {
       margin: 0;

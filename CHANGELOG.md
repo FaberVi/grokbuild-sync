@@ -8,15 +8,23 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 - Opening the editor refreshes status-bar percentages only. Event history, spend, and conversation titles load when the dashboard is opened.
-- Visible product name is **GrokBuild-Sync**. Extension id is `grokbuild-sync`, commands are `grokbuild-sync.*`, and settings are `grokbuildSync.*`. Saved `cursorUsage.*` values and the old command ids still work.
+- Visible product name is **Grok Build Usage (Community)**. Extension id is `grokbuild-sync`, commands are `grokbuild-sync.*`, and settings are `grokbuildSync.*`. Saved `cursorUsage.*` values and the old command ids still work.
 - First-party catalog labels use **GrokBuild** as the provider and drop the "Cursor" prefix from Grok model names. Usage slugs such as `cursor-grok-4.7` still resolve.
 - **Gemini 4 Carbon** list rates are **$4 / $0.20 cache read / $20** per million tokens from 2026-12-01. A pricing-docs sync applies that dated note instead of the introductory table cells ($2 / $0.10 / $10).
 - Bundled pricing catalog `lastUpdated` is `2026-12-01`.
-- GitHub repository is **FaberVi/grokbuild-sync**. The workspace `package.json` keeps `name: grokbuild-sync` for development; marketplace VSIX builds use staged manifests so each store updates the existing listing: Open VSX **`cursor-usage`** with `displayName` **GrokBuild-Sync** (`scripts/prepare-ovsx-package.mjs` → `build/cursor-usage-<version>.vsix`); Visual Studio Marketplace **`grokbuild-sync-auto`** (`scripts/prepare-vsm-package.mjs` → `build/grokbuild-sync-auto-<version>.vsix`).
+- GitHub repository is **FaberVi/grokbuild-sync**. The workspace `package.json` keeps `name: grokbuild-sync` for development; marketplace VSIX builds use staged manifests so each store updates the existing listing: Open VSX **`cursor-usage`** with `displayName` **Grok Build Usage (Community)** (`scripts/prepare-ovsx-package.mjs` → `build/grok-build-usage-<version>.vsix`); Visual Studio Marketplace **`grokbuild-sync-auto`** (`scripts/prepare-vsm-package.mjs` → `build/grokbuild-sync-auto-<version>.vsix`, only when publishing to VS Marketplace).
 - `@types/node` 26.6.11, `puppeteer` 25.19.0, and `sql.js` 1.17.0 (`package.json`, `package-lock.json`, and `bun.lock`).
 
 ### Added
 - **Gemini 4 Neon** ($3 / $0.15 cache read / $15 per million tokens) in the bundled pricing catalog.
+- Status-bar tooltip **usage by model** in a collapsible `<details>` section (default collapsed); table sorted by **requests** descending.
+
+### Fixed
+- Status-bar tooltip pool and daily-budget bar alignment and spacing (tighter caption-to-bar gap, subscript-aligned bars).
+- Summary refresh reloads stored usage events so the tooltip still shows daily budget pacing and the model breakdown after a window reload without opening the dashboard.
+
+### Changed
+- Primary local/Open VSX VSIX filename is `build/grok-build-usage-<version>.vsix` (`scripts/vsix-filename.mjs`); publish scripts follow the same name.
 
 ## [1.0.11] - 2026-11-18
 

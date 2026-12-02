@@ -1,5 +1,6 @@
 import { randomBytes } from "crypto";
 import type * as vscode from "vscode";
+import { EXTENSION_DISPLAY_NAME } from "../extension-display-name";
 
 export function makeDashboardNonce(): string {
   return randomBytes(16).toString("base64url");
@@ -39,12 +40,12 @@ export function renderDashboardHtml(
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="${csp}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GrokBuild-Sync</title>
+  <title>${EXTENSION_DISPLAY_NAME}</title>
   <link rel="stylesheet" href="${assets.cssUri}">
 </head>
 <body>
   <header class="dashboard-header">
-    <h1>GrokBuild-Sync</h1>
+    <h1 data-i18n="title">${EXTENSION_DISPLAY_NAME}</h1>
     <div class="header-actions">
       <span id="last-updated" class="muted"></span>
       <select id="currency-select" class="header-select" aria-label="Currency">

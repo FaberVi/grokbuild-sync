@@ -1,5 +1,5 @@
 ﻿export const MESSAGES_EN = {
-    title: "GrokBuild-Sync",
+    title: "Grok Build Usage (Community)",
     refresh: "Refresh",
     refreshing: "Refreshing\u2026",
     updated: "Updated",
