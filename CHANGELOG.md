@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-02
+
+### Changed
+- `@types/node` 26.6.11, `puppeteer` 25.19.0, and `sql.js` 1.17.0 (`package.json`, `package-lock.json`, and `bun.lock`).
+
 ## [1.1.0] - 2026-12-01
 
 ### Changed
