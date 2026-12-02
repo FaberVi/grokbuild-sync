@@ -145,10 +145,13 @@ The extension is published under two package IDs on different marketplaces:
 
 | Marketplace | Package ID | VSIX filename | Script |
 |-------------|------------|---------------|--------|
-| [Open VSX](https://open-vsx.org/) | `grokbuild-sync` | `build/grokbuild-sync-<version>.vsix` | `bun run package` |
+| [Open VSX](https://open-vsx.org/) | `cursor-usage` | `build/cursor-usage-<version>.vsix` | `bun run package` |
 | [Visual Studio Marketplace](https://marketplace.visualstudio.com/) | `grokbuild-sync-auto` | `build/grokbuild-sync-auto-<version>.vsix` | `bun run package:vsm` |
 
-The VS Marketplace build stages a copy of the extension with `name: grokbuild-sync-auto` (see `scripts/prepare-vsm-package.mjs`) so it can coexist with the original upstream listing.
+The repo `package.json` uses `name: grokbuild-sync` for development. Marketplace builds stage copies with different ids so updates hit the right listing:
+
+- Open VSX keeps the historical id `cursor-usage` while `displayName` stays **GrokBuild-Sync** (`scripts/prepare-ovsx-package.mjs`).
+- VS Marketplace uses `grokbuild-sync-auto` (`scripts/prepare-vsm-package.mjs`) so it can coexist with other listings.
 
 Create the Open VSX artifact:
 
@@ -166,10 +169,10 @@ Install a VSIX locally for smoke testing:
 
 ```bash
 # GrokBuild
-cursor --install-extension build/grokbuild-sync-<version>.vsix
+cursor --install-extension build/cursor-usage-<version>.vsix
 
 # VS Code
-code --install-extension build/grokbuild-sync-<version>.vsix
+code --install-extension build/cursor-usage-<version>.vsix
 ```
 
 Replace `<version>` with the value in `package.json` (e.g. `1.0.8`).
@@ -196,7 +199,6 @@ Publisher: **[fabervi](https://marketplace.visualstudio.com/publishers/fabervi)*
 
 ```powershell
 $env:OPEN_VSX_TOKEN = "your-open-vsx-token"
-bun run package
 bun run publish:ovsx
 ```
 
@@ -204,7 +206,6 @@ bun run publish:ovsx
 
 ```bash
 export OPEN_VSX_TOKEN="your-open-vsx-token"
-bun run package
 bun run publish:ovsx
 ```
 
@@ -238,7 +239,7 @@ With both tokens set:
 bun run release
 ```
 
-This runs, in order: `package` → `publish:ovsx` → `publish:vsm` (package + publish for VS Marketplace).
+This runs, in order: `publish:ovsx` (package + upload) → `publish:vsm` (package + upload).
 
 #### Manual publish (alternative)
 
@@ -246,7 +247,7 @@ If you prefer not to use the npm scripts:
 
 ```bash
 bunx @vscode/vsce publish --packagePath build/grokbuild-sync-auto-<version>.vsix -p "$VSCE_PAT"
-bunx ovsx publish build/grokbuild-sync-<version>.vsix -p "$OPEN_VSX_TOKEN"
+bunx ovsx publish build/cursor-usage-<version>.vsix -p "$OPEN_VSX_TOKEN"
 ```
 
 ## Authors & maintainers

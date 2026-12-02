@@ -25,7 +25,7 @@ const filesToCopy = [
   "bunfig.toml",
 ];
 
-const directoriesToCopy = ["dist", "media"];
+const directoriesToCopy = ["dist", "media", "node_modules"];
 
 await rm(stageDir, { recursive: true, force: true });
 await mkdir(stageDir, { recursive: true });

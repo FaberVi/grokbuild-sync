@@ -138,9 +138,9 @@
     "watch": "bun esbuild.config.mjs --watch",
     "package": "bun scripts/package-extension.mjs",
     "package:vsm": "bun scripts/package-extension.mjs vsm",
-    "publish:ovsx": "bun scripts/publish-extension.mjs ovsx",
+    "publish:ovsx": "bun run package && bun scripts/publish-extension.mjs ovsx",
     "publish:vsm": "bun run package:vsm && bun scripts/publish-extension.mjs vsm",
-    "publish:all": "bun run package && bun run publish:ovsx && bun run publish:vsm",
+    "publish:all": "bun run publish:ovsx && bun run publish:vsm",
     "release": "bun run publish:all",
     "screenshots": "bun scripts/capture-screenshots.mjs",
     "test": "bun test --isolate"

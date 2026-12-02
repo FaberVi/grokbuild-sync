@@ -17,7 +17,7 @@ All notable changes to this project are documented in this file.
 - First-party catalog labels use **GrokBuild** as the provider and drop the "Cursor" prefix from Grok model names. Usage slugs such as `cursor-grok-4.7` still resolve.
 - **Gemini 4 Carbon** list rates are **$4 / $0.20 cache read / $20** per million tokens from 2026-12-01. A pricing-docs sync applies that dated note instead of the introductory table cells ($2 / $0.10 / $10).
 - Bundled pricing catalog `lastUpdated` is `2026-12-01`.
-- GitHub repository is **FaberVi/grokbuild-sync**; Open VSX / packaging ids use `grokbuild-sync` and `grokbuild-sync-auto`.
+- GitHub repository is **FaberVi/grokbuild-sync**. The workspace `package.json` keeps `name: grokbuild-sync` for development; marketplace VSIX builds use staged manifests so each store updates the existing listing: Open VSX **`cursor-usage`** with `displayName` **GrokBuild-Sync** (`scripts/prepare-ovsx-package.mjs` → `build/cursor-usage-<version>.vsix`); Visual Studio Marketplace **`grokbuild-sync-auto`** (`scripts/prepare-vsm-package.mjs` → `build/grokbuild-sync-auto-<version>.vsix`).
 
 ### Added
 - **Gemini 4 Neon** ($3 / $0.15 cache read / $15 per million tokens) in the bundled pricing catalog.

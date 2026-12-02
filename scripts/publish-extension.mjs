@@ -14,7 +14,7 @@ if (target === "ovsx") {
   if (!token) {
     throw new Error("OPEN_VSX_TOKEN is not set");
   }
-  execSync(`bunx ovsx publish "build/grokbuild-sync-${version}.vsix" -p "${token}"`, {
+  execSync(`bunx ovsx publish "build/cursor-usage-${version}.vsix" -p "${token}"`, {
     cwd: root,
     stdio: "inherit",
   });

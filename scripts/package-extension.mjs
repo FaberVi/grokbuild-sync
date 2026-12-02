@@ -20,9 +20,10 @@ if (variant === "vsm") {
   });
   console.log(`Packaged: build/grokbuild-sync-auto-${version}.vsix`);
 } else {
-  execSync(`bun x @vscode/vsce package --out "build/grokbuild-sync-${version}.vsix"`, {
-    cwd: root,
+  execSync("bun scripts/prepare-ovsx-package.mjs", { cwd: root, stdio: "inherit" });
+  execSync(`bun x @vscode/vsce package --out "../cursor-usage-${version}.vsix"`, {
+    cwd: path.join(root, "build", "ovsx-package"),
     stdio: "inherit",
   });
-  console.log(`Packaged: build/grokbuild-sync-${version}.vsix`);
+  console.log(`Packaged: build/cursor-usage-${version}.vsix`);
 }

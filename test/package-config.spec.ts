@@ -15,15 +15,19 @@ describe("package configuration", () => {
     ]);
   });
 
-  it("keeps the display name while using a unique VS Marketplace package id", () => {
+  it("keeps the display name while using marketplace-specific package ids", () => {
     const packageScript = readFileSync("scripts/package-extension.mjs", "utf-8");
     const prepareVsmScript = readFileSync("scripts/prepare-vsm-package.mjs", "utf-8");
+    const prepareOvsxScript = readFileSync("scripts/prepare-ovsx-package.mjs", "utf-8");
 
     expect(packageJson.displayName).toBe("GrokBuild-Sync");
     expect(packageJson.publisher).toBe("fabervi");
     expect(packageScript).toContain("grokbuild-sync-auto");
+    expect(packageScript).toContain("prepare-ovsx-package");
     expect(prepareVsmScript).toContain("grokbuild-sync-auto");
+    expect(prepareOvsxScript).toContain('"cursor-usage"');
     expect(packageJson.scripts["publish:vsm"]).toContain("publish-extension.mjs vsm");
+    expect(packageJson.scripts["publish:ovsx"]).toContain("publish-extension.mjs ovsx");
   });
 
   it("exposes model table sorting settings with token-desc defaults", () => {
