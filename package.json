@@ -2,7 +2,7 @@
   "name": "grokbuild-sync",
   "displayName": "GrokBuild-Sync",
   "description": "Shows your GrokBuild usage (included requests and on-demand spend) in the status bar",
-  "version": "1.1.1",
+  "version": "1.1.0",
   "publisher": "fabervi",
   "license": "MIT",
   "private": true,

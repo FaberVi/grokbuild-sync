@@ -2,7 +2,7 @@
 
 Community-maintained fork of [cursor-metrics](https://github.com/wrick17/cursor-metrics). See GrokBuild usage in your status bar: included requests, Auto/API pool usage, and on-demand spend, live while you work. Click the status bar item to open a full dashboard inside your editor.
 
-**Current release:** `1.1.1` — dependency refresh (`sql.js` 1.17.0, `puppeteer` 25.19.0). See `1.1.0` for the **GrokBuild-Sync** rebrand and pricing catalog updates. Requires **GrokBuild / VS Code 1.128+**.
+**Current release:** `1.1.0` — **GrokBuild-Sync** rebrand, Gemini 4 Neon/Carbon pricing, lazy dashboard data load, and dependency refresh (`sql.js` 1.17.0, `puppeteer` 25.19.0). Requires **GrokBuild / VS Code 1.128+**.
 
 ![GrokBuild-Sync extension tooltip](media/extensions-tooltip.png)
 
@@ -175,7 +175,7 @@ cursor --install-extension build/cursor-usage-<version>.vsix
 code --install-extension build/cursor-usage-<version>.vsix
 ```
 
-Replace `<version>` with the value in `package.json` (e.g. `1.0.8`).
+Replace `<version>` with the value in `package.json` (e.g. `1.1.0`).
 
 ### Publish to marketplaces
 

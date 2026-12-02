@@ -4,12 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
-## [1.1.1] - 2026-12-02
-
-### Changed
-- `@types/node` 26.6.11, `puppeteer` 25.19.0, and `sql.js` 1.17.0 (`package.json`, `package-lock.json`, and `bun.lock`).
-
-## [1.1.0] - 2026-12-01
+## [1.1.0] - 2026-12-02
 
 ### Changed
 - Opening the editor refreshes status-bar percentages only. Event history, spend, and conversation titles load when the dashboard is opened.
@@ -18,6 +13,7 @@ All notable changes to this project are documented in this file.
 - **Gemini 4 Carbon** list rates are **$4 / $0.20 cache read / $20** per million tokens from 2026-12-01. A pricing-docs sync applies that dated note instead of the introductory table cells ($2 / $0.10 / $10).
 - Bundled pricing catalog `lastUpdated` is `2026-12-01`.
 - GitHub repository is **FaberVi/grokbuild-sync**. The workspace `package.json` keeps `name: grokbuild-sync` for development; marketplace VSIX builds use staged manifests so each store updates the existing listing: Open VSX **`cursor-usage`** with `displayName` **GrokBuild-Sync** (`scripts/prepare-ovsx-package.mjs` → `build/cursor-usage-<version>.vsix`); Visual Studio Marketplace **`grokbuild-sync-auto`** (`scripts/prepare-vsm-package.mjs` → `build/grokbuild-sync-auto-<version>.vsix`).
+- `@types/node` 26.6.11, `puppeteer` 25.19.0, and `sql.js` 1.17.0 (`package.json`, `package-lock.json`, and `bun.lock`).
 
 ### Added
 - **Gemini 4 Neon** ($3 / $0.15 cache read / $15 per million tokens) in the bundled pricing catalog.
