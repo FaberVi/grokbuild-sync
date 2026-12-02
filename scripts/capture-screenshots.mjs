@@ -82,7 +82,12 @@ const shots = [
   {
     path: "/screenshot-tooltip.html",
     out: "extensions-tooltip.png",
-    ready: () => document.querySelector(".tooltip table")?.rows.length >= 2,
+    ready: () => {
+      const title = document.querySelector(".tooltip h3");
+      const summary = document.querySelector(".tooltip details summary");
+      const modelRows = document.querySelector(".tooltip details table")?.rows.length ?? 0;
+      return Boolean(title) && Boolean(summary) && modelRows >= 4;
+    },
   },
 ];
 

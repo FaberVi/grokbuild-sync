@@ -144,10 +144,14 @@
     .bar-w-99 { width: 99%; }
     .bar-w-100 { width: 100%; }
     .divider { display: inline-block; width: 1px; height: 48px; background: #454545; }
+    .tooltip details summary { cursor: pointer; color: #cccccc; font-weight: 600; margin: 4px 0; }
+    .tooltip hr { border: none; border-top: 1px solid #454545; margin: 6px 0; }
+    .tooltip h3 { margin: 0 0 6px; font-size: 13px; color: #fff; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="tooltip"><table><tbody>
+  <div class="tooltip"><h3>Grok Build Usage (Community)</h3>
+<table><tbody>
   <tr><td><sub>On-Demand</sub></td></tr>
   <tr><td><strong>11,50 € / 184,00 €</strong></td></tr>
   <tr><td><span class="bar-track"><span class="bar bar-w-6"></span></span></td></tr>
@@ -157,27 +161,51 @@
   <tr><td colspan="2"><strong>49.8% totale usato</strong></td></tr>
   <tr><td colspan="2"><sub>Distribuzione uniforme fino al reset</sub></td></tr>
   <tr>
-    <td class="col-label"><sub>Modelli first-party</sub></td>
-    <td><sub>61.4% / 38% obiettivo</sub> <span class="bar-track"><span class="bar bar-w-61"></span></span></td>
+    <td><sub>Modelli first-party</sub>&nbsp;&nbsp;</td>
+    <td><sub>61.4% / 38% obiettivo&nbsp;&nbsp;&nbsp;&nbsp;<span class="bar-track"><span class="bar bar-w-61"></span></span></sub></td>
   </tr>
   <tr>
-    <td class="col-label"><sub>API</sub></td>
-    <td><sub>38.2% / 38% obiettivo</sub> <span class="bar-track"><span class="bar bar-w-38"></span></span></td>
+    <td><sub>API</sub>&nbsp;&nbsp;</td>
+    <td><sub>38.2% / 38% obiettivo&nbsp;&nbsp;&nbsp;&nbsp;<span class="bar-track"><span class="bar bar-w-38"></span></span></sub></td>
   </tr>
-</tbody></table>
-<table><tbody>
+</tbody></table><table><tbody>
   <tr><td colspan="2"><sub>Budget giornaliero</sub></td></tr>
   <tr><td colspan="2"><sub>Distribuzione uniforme fino al reset</sub></td></tr>
-  <tr><td colspan="2"><sub>Reset tra 10h 37m (01:00)</sub></td></tr>
+  <tr><td colspan="2"><sub>Reset tra 17h 45m (01:00)</sub></td></tr>
   <tr>
-    <td class="col-label"><sub>Modelli first-party</sub></td>
-    <td><sub>1.9% budget</sub> <span class="bar-track"><span class="bar bar-w-4"></span></span> <sub>1.9% rimasti oggi</sub></td>
+    <td><sub>Modelli first-party</sub>&nbsp;&nbsp;</td>
+    <td><sub>1.9% budget&nbsp;&nbsp;&nbsp;&nbsp;<span class="bar-track"><span class="bar bar-w-4"></span></span>&nbsp;&nbsp;&nbsp;1.9% rimasti oggi</sub></td>
   </tr>
   <tr>
-    <td class="col-label"><sub>API</sub></td>
-    <td><sub>3.1% budget</sub> <span class="bar-track"><span class="bar bar-w-4"></span></span> <sub>3.1% rimasti oggi</sub></td>
+    <td><sub>API</sub>&nbsp;&nbsp;</td>
+    <td><sub>3.1% budget&nbsp;&nbsp;&nbsp;&nbsp;<span class="bar-track"><span class="bar bar-w-4"></span></span>&nbsp;&nbsp;&nbsp;3.1% rimasti oggi</sub></td>
   </tr>
 </tbody></table>
+<hr>
+<div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjQiLz4=" height="4" alt="" /></div>
+<details style="margin:0" open>
+<summary>Mostra utilizzo per modello</summary>
+
+**Utilizzo per modello** *(Ciclo di fatturazione corrente)* &nbsp;[Modifica](command:grokbuild-sync.openDurationSetting)
+
+<table><tbody>
+  <tr>
+    <th>Modello</th>
+    <th>Richieste</th>
+    <th>Token</th>
+    <th>Spesa</th>
+  </tr>
+  <tr><td>GPT-5.4</td><td>12</td><td>540.0K</td><td>0,00 €</td></tr>
+  <tr><td>Claude 4.6 Sonnet</td><td>11</td><td>2.3M</td><td>0,00 €</td></tr>
+  <tr><td>Auto</td><td>11</td><td>9.0M</td><td>0,00 €</td></tr>
+  <tr><td><strong>Totale</strong></td><td><strong>34</strong></td><td><strong>11.9M</strong></td><td><strong>0,00 €</strong></td></tr>
+</tbody></table>
+</details>
+<div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjQiLz4=" height="4" alt="" /></div>
+<hr>
+<div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjgiLz4=" height="8" alt="" /></div>
+<span>Reset tra 0 giorni il 2 ago 2026</span>
+<div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjgiLz4=" height="8" alt="" /></div>
 </div>
   <div class="status-bar">61,4% Auto, 38,2% API, 11,50 €</div>
 </body>

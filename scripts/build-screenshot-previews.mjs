@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDashboardState } from "../src/dashboard-state.ts";
 import { renderDashboardHtml } from "../src/dashboard/dashboard-html.ts";
-import { buildUsageOverviewMarkdown } from "../src/tooltip.ts";
+import { buildStatusBarTooltipMarkdown } from "../src/status-bar-tooltip-md.ts";
 
 const progressBarHtml = (ratio) => {
   const pct = Math.max(4, Math.round(Math.min(Math.max(ratio, 0), 1) * 100));
@@ -208,18 +208,28 @@ for (const tab of ["usage", "pools", "pricing", "activity"]) {
 }
 writeFileSync(path.join(outDir, "screenshot-preview.html"), buildPreviewHtml("usage"));
 
-const tooltipMd = buildUsageOverviewMarkdown(
+const tooltipMd = buildStatusBarTooltipMarkdown(
   data,
   { html: progressBarHtml, markdown: () => "", divider: summaryDividerHtml },
-  "it",
-  now,
-  events,
-  "eur",
-  false,
+  {
+    locale: "it",
+    currency: "eur",
+    lastEvents: events,
+    lastDailySpend: [],
+    usageDuration: "billingCycle",
+    excludeZeroTokenModels: true,
+    eventsComplete: true,
+    now,
+    barWidth: 120,
+    includeFooterLinks: false,
+  },
 );
 
 const tooltipBody = modernizeTooltipPreviewHtml(
-  tooltipMd.replace(/<divider \/>/g, '<span class="divider"></span>'),
+  tooltipMd
+    .replace(/<divider \/>/g, '<span class="divider"></span>')
+    .replace(/^### \$\(pulse\) (.+?)\n\n/m, "<h3>$1</h3>\n")
+    .replace(/<details([^>]*)>/g, "<details$1 open>"),
 );
 
 const tooltipHtml = `<!DOCTYPE html>
@@ -269,6 +279,9 @@ const tooltipHtml = `<!DOCTYPE html>
     .bar { display: block; height: 100%; background: #007acc; border-radius: 999px; }
     ${barWidthCss}
     .divider { display: inline-block; width: 1px; height: 48px; background: #454545; }
+    .tooltip details summary { cursor: pointer; color: #cccccc; font-weight: 600; margin: 4px 0; }
+    .tooltip hr { border: none; border-top: 1px solid #454545; margin: 6px 0; }
+    .tooltip h3 { margin: 0 0 6px; font-size: 13px; color: #fff; font-weight: 600; }
   </style>
 </head>
 <body>

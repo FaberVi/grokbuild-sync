@@ -21,7 +21,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 - Status-bar tooltip pool and daily-budget bar alignment and spacing (tighter caption-to-bar gap, subscript-aligned bars).
-- Summary refresh reloads stored usage events so the tooltip still shows daily budget pacing and the model breakdown after a window reload without opening the dashboard.
+- Summary refresh reloads stored usage events, re-enriches usage totals from the archive, and refreshes the tooltip after a window reload without opening the dashboard.
+- README tooltip screenshot uses the same status-bar markup (title, pool section, collapsible model table).
 
 ### Changed
 - Primary local/Open VSX VSIX filename is `build/grok-build-usage-<version>.vsix` (`scripts/vsix-filename.mjs`); publish scripts follow the same name.

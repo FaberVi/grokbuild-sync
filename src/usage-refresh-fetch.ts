@@ -274,7 +274,9 @@ export async function runUpdateUsage(
         try {
           const cutoffMs = eventRetentionCutoffMs(now, state.lastData.resetsAt ?? null);
           state.lastEvents = await host.loadStoredEvents(cutoffMs);
-          updateStatusBar(state.lastData, host.statusBarContext());
+          const enriched = enrichUsageFromEvents(state.lastData, state.lastEvents, now);
+          state.lastData = enriched;
+          updateStatusBar(enriched, host.statusBarContext());
         } catch (err: unknown) {
           const detail = err instanceof Error ? err.message : String(err);
           host.log(`Summary tooltip could not read stored events: ${detail}`);

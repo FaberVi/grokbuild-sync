@@ -51,7 +51,7 @@ export function isSafeConversationId(id: string): boolean {
   return /^[0-9a-fA-F-]+$/.test(trimmed);
 }
 
-export const OPEN_DASHBOARD_COMMAND = "grokbuild-sync.openDashboard";
+export { OPEN_DASHBOARD_COMMAND } from "./extension-commands";
 
 export class DashboardPanel {
   static currentPanel: DashboardPanel | undefined;
