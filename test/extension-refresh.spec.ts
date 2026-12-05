@@ -75,7 +75,7 @@ mock.module("../src/dashboard-panel", () => ({
     },
     getDashboardEventFilter: () => null,
   },
-  OPEN_DASHBOARD_COMMAND: "grokbuild-sync.openDashboard",
+  OPEN_DASHBOARD_COMMAND: "grokBuildUsage.openDashboard",
 }));
 
 mock.module("../src/conversation-titles", () => ({

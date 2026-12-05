@@ -34,9 +34,9 @@ export function activate(context: vscode.ExtensionContext) {
   configure({ logger: log });
   log("Extension activating...");
 
-  const showDetailsCmd = vscode.commands.registerCommand("grokbuild-sync.showDetails", showDetails);
-  const refreshCmd = vscode.commands.registerCommand("grokbuild-sync.refresh", () => updateUsage({ force: true }));
-  const refreshPricingCmd = vscode.commands.registerCommand("grokbuild-sync.refreshPricingCatalog", async () => {
+  const showDetailsCmd = vscode.commands.registerCommand("grokBuildUsage.showDetails", showDetails);
+  const refreshCmd = vscode.commands.registerCommand("grokBuildUsage.refresh", () => updateUsage({ force: true }));
+  const refreshPricingCmd = vscode.commands.registerCommand("grokBuildUsage.refreshPricingCatalog", async () => {
     const locale = getDashboardLocale(context);
     try {
       const result = await vscode.window.withProgress(
@@ -58,7 +58,7 @@ export function activate(context: vscode.ExtensionContext) {
   });
   const openDurationSettingCmd = vscode.commands.registerCommand(
     OPEN_DURATION_SETTING_COMMAND,
-    () => vscode.commands.executeCommand("workbench.action.openSettings", "grokbuildSync.usageDuration"),
+    () => vscode.commands.executeCommand("workbench.action.openSettings", "grokBuildUsage.usageDuration"),
   );
   const openDashboardCmd = vscode.commands.registerCommand(OPEN_DASHBOARD_COMMAND, () => {
     const alreadyOpen = Boolean(DashboardPanel.currentPanel);
@@ -77,10 +77,10 @@ export function activate(context: vscode.ExtensionContext) {
   const legacyShowDetailsCmd = vscode.commands.registerCommand("cursor-usage.showDetails", showDetails);
   const legacyRefreshCmd = vscode.commands.registerCommand("cursor-usage.refresh", () => updateUsage({ force: true }));
   const legacyRefreshPricingCmd = vscode.commands.registerCommand("cursor-usage.refreshPricingCatalog", () => {
-    void vscode.commands.executeCommand("grokbuild-sync.refreshPricingCatalog");
+    void vscode.commands.executeCommand("grokBuildUsage.refreshPricingCatalog");
   });
   const legacyOpenDashboardCmd = vscode.commands.registerCommand("cursor-usage.openDashboard", () => {
-    void vscode.commands.executeCommand("grokbuild-sync.openDashboard");
+    void vscode.commands.executeCommand("grokBuildUsage.openDashboard");
   });
   const legacyOpenDurationCmd = vscode.commands.registerCommand("cursor-usage.openDurationSetting", () => {
     void vscode.commands.executeCommand(OPEN_DURATION_SETTING_COMMAND);

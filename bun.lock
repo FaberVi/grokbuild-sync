@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "cursor-usage",
+      "name": "grok-build-usage",
       "dependencies": {
         "sql.js": "^1.17.0",
       },

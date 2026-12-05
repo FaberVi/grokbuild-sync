@@ -75,7 +75,7 @@ export function updateStatusBar(data: UsagePayload, ctx: StatusBarContext): void
   tooltip.isTrusted = {
     enabledCommands: [
       OPEN_DASHBOARD_COMMAND,
-      "grokbuild-sync.refresh",
+      "grokBuildUsage.refresh",
       OPEN_DURATION_SETTING_COMMAND,
     ],
   };

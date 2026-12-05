@@ -72,7 +72,7 @@ export class DashboardPanel {
   }
 
     const panel = vscode.window.createWebviewPanel(
-      "grokbuildSyncDashboard",
+      "grokBuildUsageDashboard",
       EXTENSION_DISPLAY_NAME,
       vscode.ViewColumn.Active,
       {

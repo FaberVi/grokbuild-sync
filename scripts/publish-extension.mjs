@@ -29,7 +29,7 @@ if (target === "vsm") {
     throw new Error("VSCE_PAT is not set");
   }
   execSync(
-    `bunx @vscode/vsce publish --packagePath "build/grokbuild-sync-auto-${version}.vsix" -p "${token}"`,
+    `bunx @vscode/vsce publish --packagePath "build/grok-build-usage-vsm-${version}.vsix" -p "${token}"`,
     { cwd: root, stdio: "inherit" },
   );
   return;

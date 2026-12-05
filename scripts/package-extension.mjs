@@ -15,14 +15,14 @@ await mkdir(path.join(root, "build"), { recursive: true });
 execSync("bun run build", { cwd: root, stdio: "inherit" });
 
 if (variant === "vsm") {
-  const vsmVsix = `grokbuild-sync-auto-${version}.vsix`;
+  const vsmVsix = `grok-build-usage-vsm-${version}.vsix`;
   execSync("bun scripts/prepare-vsm-package.mjs", { cwd: root, stdio: "inherit" });
   execSync(`bun x @vscode/vsce package --out "../${vsmVsix}"`, {
     cwd: path.join(root, "build", "vsm-package"),
     stdio: "inherit",
   });
   console.log(`Packaged (Visual Studio Marketplace only): build/${vsmVsix}`);
-  console.log(`  Internal id: grokbuild-sync-auto — run only when publishing to marketplace.visualstudio.com`);
+  console.log(`  Internal id: grok-build-usage — run only when publishing to marketplace.visualstudio.com`);
 } else {
   execSync("bun scripts/prepare-ovsx-package.mjs", { cwd: root, stdio: "inherit" });
   execSync(`bun x @vscode/vsce package --out "../${primaryVsix}"`, {

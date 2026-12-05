@@ -163,7 +163,7 @@ export function buildStatusBarTooltipMarkdown(
 
   if (includeFooterLinks) {
     md += `<hr>\n\n`;
-    md += `[${t(locale, "openDashboard")}](command:${OPEN_DASHBOARD_COMMAND}) | [${t(locale, "refresh")}](command:grokbuild-sync.refresh)`;
+    md += `[${t(locale, "openDashboard")}](command:${OPEN_DASHBOARD_COMMAND}) | [${t(locale, "refresh")}](command:grokBuildUsage.refresh)`;
   }
 
   return md;

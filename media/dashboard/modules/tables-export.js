@@ -55,7 +55,7 @@ export function exportCsv() {
   const a = document.createElement("a");
   a.href = url;
   const archive = local.activityTab === "grokBot" ? "grok-bot-" : "";
-  a.download = "grokbuild-sync-" + archive + local.range + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+  a.download = "grok-build-usage-" + archive + local.range + "-" + new Date().toISOString().slice(0, 10) + ".csv";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

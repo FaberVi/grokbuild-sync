@@ -15,6 +15,6 @@ export async function syncUsageDurationToSettings(
 ): Promise<void> {
   const normalized = normalizeUsageDuration(range, hasBillingCycle);
   await vscode.workspace
-    .getConfiguration("grokbuildSync")
+    .getConfiguration("grokBuildUsage")
     .update("usageDuration", normalized, vscode.ConfigurationTarget.Global);
 }

@@ -1,14 +1,14 @@
 {
-  "name": "grokbuild-sync",
+  "name": "grok-build-usage",
   "displayName": "Grok Build Usage (Community)",
   "description": "Shows your GrokBuild usage (included requests and on-demand spend) in the status bar",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "fabervi",
   "license": "MIT",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/FaberVi/grokbuild-sync"
+    "url": "https://github.com/FaberVi/grok-build-usage"
   },
   "engines": {
     "vscode": "^1.128.0"
@@ -24,26 +24,26 @@
   "contributes": {
     "commands": [
       {
-        "command": "grokbuild-sync.showDetails",
+        "command": "grokBuildUsage.showDetails",
         "title": "Grok Build Usage (Community): Show Details"
       },
       {
-        "command": "grokbuild-sync.refresh",
+        "command": "grokBuildUsage.refresh",
         "title": "Grok Build Usage (Community): Refresh"
       },
       {
-        "command": "grokbuild-sync.refreshPricingCatalog",
+        "command": "grokBuildUsage.refreshPricingCatalog",
         "title": "Grok Build Usage (Community): Refresh Pricing Catalog"
       },
       {
-        "command": "grokbuild-sync.openDashboard",
+        "command": "grokBuildUsage.openDashboard",
         "title": "Grok Build Usage (Community): Open Dashboard"
       }
     ],
     "configuration": {
       "title": "Grok Build Usage (Community)",
       "properties": {
-        "grokbuildSync.pollInterval": {
+        "grokBuildUsage.pollInterval": {
           "type": "number",
           "default": 5,
           "enum": [
@@ -62,12 +62,12 @@
           ],
           "description": "How often to refresh usage data (in minutes)"
         },
-        "grokbuildSync.minimalMode": {
+        "grokBuildUsage.minimalMode": {
           "type": "boolean",
           "default": false,
           "description": "Show only the active metric: premium requests if not exhausted, or credits if premium is used up"
         },
-        "grokbuildSync.usageDuration": {
+        "grokBuildUsage.usageDuration": {
           "type": "string",
           "default": "billingCycle",
           "enum": [
@@ -90,7 +90,7 @@
           ],
           "description": "Time range for the usage-by-model breakdown in the tooltip. Current Billing Cycle falls back to Last 30 Days when reset metadata is unavailable."
         },
-        "grokbuildSync.modelBreakdownSortBy": {
+        "grokBuildUsage.modelBreakdownSortBy": {
           "type": "string",
           "default": "tokens",
           "enum": [
@@ -107,7 +107,7 @@
           ],
           "description": "Sort column for the usage-by-model table."
         },
-        "grokbuildSync.modelBreakdownSortOrder": {
+        "grokBuildUsage.modelBreakdownSortOrder": {
           "type": "string",
           "default": "desc",
           "enum": [
@@ -120,12 +120,12 @@
           ],
           "description": "Sort direction for the usage-by-model table."
         },
-        "grokbuildSync.excludeZeroTokenModels": {
+        "grokBuildUsage.excludeZeroTokenModels": {
           "type": "boolean",
           "default": false,
           "description": "Hide rows in the usage-by-model table where token usage is zero."
         },
-        "grokbuildSync.quotaAwareEventDisplay": {
+        "grokBuildUsage.quotaAwareEventDisplay": {
           "type": "boolean",
           "default": true,
           "description": "In the dashboard, show included usage as requests and on-demand usage as spend instead of showing raw request and spend values for every event."

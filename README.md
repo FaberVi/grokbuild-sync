@@ -2,7 +2,7 @@
 
 Community-maintained fork of [cursor-metrics](https://github.com/wrick17/cursor-metrics). See GrokBuild usage in your status bar: included requests, Auto/API pool usage, and on-demand spend, live while you work. Click the status bar item to open a full dashboard inside your editor.
 
-**Current release:** `1.1.0` — **Grok Build Usage (Community)** display name, Gemini 4 Neon/Carbon pricing, lazy dashboard data load, and dependency refresh (`sql.js` 1.17.0, `puppeteer` 25.19.0). Requires **GrokBuild / VS Code 1.128+**.
+**Current release:** `1.2.0` — **grokBuildUsage** command and setting ids, **grok-build-usage** package and GitHub repo; Open VSX still updates under `cursor-usage`. Requires **GrokBuild / VS Code 1.128+**.
 
 ![Grok Build Usage (Community) extension tooltip](media/extensions-tooltip.png)
 
@@ -58,13 +58,13 @@ Screenshots above use Italian (IT) and EUR; regenerate with `bun run screenshots
 
 ## Settings
 
-- `grokbuildSync.pollInterval` (default: `5`) — minimum refresh cooldown in minutes (`1`, `5`, `10`, `30`, `60`).
-- `grokbuildSync.minimalMode` (default: `false`) — when included usage is exhausted (pool total on Team/Enterprise, or legacy request quota on older personal plans), show only on-demand spend in the status bar instead of the full summary.
-- `grokbuildSync.usageDuration` (default: `billingCycle`) — tooltip model-usage range: `1d`, `7d`, `30d`, or `billingCycle`.
-- `grokbuildSync.modelBreakdownSortBy` (default: `tokens`) — sort column for usage-by-model tables: `model`, `requests`, `tokens`, `spend`.
-- `grokbuildSync.modelBreakdownSortOrder` (default: `desc`) — `asc` or `desc`.
-- `grokbuildSync.excludeZeroTokenModels` (default: `false`) — hide model rows with zero tokens in the tooltip breakdown.
-- `grokbuildSync.quotaAwareEventDisplay` (default: `true`) — in the dashboard, show included usage as requests and on-demand usage as spend instead of raw charged cents on every row.
+- `grokBuildUsage.pollInterval` (default: `5`) — minimum refresh cooldown in minutes (`1`, `5`, `10`, `30`, `60`).
+- `grokBuildUsage.minimalMode` (default: `false`) — when included usage is exhausted (pool total on Team/Enterprise, or legacy request quota on older personal plans), show only on-demand spend in the status bar instead of the full summary.
+- `grokBuildUsage.usageDuration` (default: `billingCycle`) — tooltip model-usage range: `1d`, `7d`, `30d`, or `billingCycle`.
+- `grokBuildUsage.modelBreakdownSortBy` (default: `tokens`) — sort column for usage-by-model tables: `model`, `requests`, `tokens`, `spend`.
+- `grokBuildUsage.modelBreakdownSortOrder` (default: `desc`) — `asc` or `desc`.
+- `grokBuildUsage.excludeZeroTokenModels` (default: `false`) — hide model rows with zero tokens in the tooltip breakdown.
+- `grokBuildUsage.quotaAwareEventDisplay` (default: `true`) — in the dashboard, show included usage as requests and on-demand usage as spend instead of raw charged cents on every row.
 
 ## Pool pacing (how to read it)
 
@@ -118,8 +118,8 @@ Third-party models (Claude, GPT, etc.) in GrokBuild are **not** part of the incl
 ### Clone and install
 
 ```bash
-git clone https://github.com/FaberVi/grokbuild-sync.git
-cd grokbuild-sync
+git clone https://github.com/FaberVi/grok-build-usage.git
+cd grok-build-usage
 bun install
 ```
 
@@ -146,13 +146,13 @@ The extension is published under two package IDs on different marketplaces:
 | Marketplace | Package ID | VSIX filename | Script |
 |-------------|------------|---------------|--------|
 | [Open VSX](https://open-vsx.org/) | `cursor-usage` | `build/grok-build-usage-<version>.vsix` | `bun run package` |
-| [Visual Studio Marketplace](https://marketplace.visualstudio.com/) | `grokbuild-sync-auto` | `build/grokbuild-sync-auto-<version>.vsix` | `bun run package:vsm` (only if you publish there) |
+| [Visual Studio Marketplace](https://marketplace.visualstudio.com/) | `grok-build-usage` | `build/grok-build-usage-vsm-<version>.vsix` | `bun run package:vsm` (only if you publish there) |
 
-The **filename** follows `displayName`; the **id inside the VSIX** stays `cursor-usage` on Open VSX so the existing listing still updates. The repo `package.json` uses `name: grokbuild-sync` for development.
+The **filename** follows `displayName`; the **id inside the Open VSX VSIX** stays `cursor-usage` so the existing listing still updates. The repo `package.json` uses `name: grok-build-usage` for development. The Marketplace VSIX uses the same id, `grok-build-usage`, in a separate file so the two packages do not overwrite each other.
 
 **One VSIX for normal use** — run only `bun run package`. That is the artifact for Open VSX and local install.
 
-**Second VSIX** — run `bun run package:vsm` only when you publish to the Visual Studio Marketplace (different internal id `grokbuild-sync-auto`). You do not need both in `build/` for day-to-day work.
+**Second VSIX** — run `bun run package:vsm` only when you publish to the Visual Studio Marketplace (internal id `grok-build-usage`, file `build/grok-build-usage-vsm-<version>.vsix`). You do not need both in `build/` for day-to-day work.
 
 ```bash
 bun run package
@@ -168,7 +168,7 @@ cursor --install-extension build/grok-build-usage-<version>.vsix
 code --install-extension build/grok-build-usage-<version>.vsix
 ```
 
-Replace `<version>` with the value in `package.json` (e.g. `1.1.0`).
+Replace `<version>` with the value in `package.json` (e.g. `1.2.0`).
 
 ### Publish to marketplaces
 
@@ -222,7 +222,7 @@ export VSCE_PAT="your-vsce-pat"
 bun run publish:vsm
 ```
 
-`publish:vsm` runs `package:vsm` first, then uploads `build/grokbuild-sync-auto-<version>.vsix`.
+`publish:vsm` runs `package:vsm` first, then uploads `build/grok-build-usage-vsm-<version>.vsix`.
 
 #### Full release (both stores)
 
@@ -239,14 +239,14 @@ This runs, in order: `publish:ovsx` (package + upload) → `publish:vsm` (packag
 If you prefer not to use the npm scripts:
 
 ```bash
-bunx @vscode/vsce publish --packagePath build/grokbuild-sync-auto-<version>.vsix -p "$VSCE_PAT"
+bunx @vscode/vsce publish --packagePath build/grok-build-usage-vsm-<version>.vsix -p "$VSCE_PAT"
 bunx ovsx publish build/grok-build-usage-<version>.vsix -p "$OPEN_VSX_TOKEN"
 ```
 
 ## Authors & maintainers
 
 - **Created by** [wrick17](https://github.com/wrick17) — original extension and [cursor-metrics](https://github.com/wrick17/cursor-metrics) repository.
-- **Maintained by** [Vincenzo Fabiano (FaberVi)](https://github.com/FaberVi) — community fork ([grokbuild-sync](https://github.com/FaberVi/grokbuild-sync)), pool analytics, Grok Bot weekly meter, dashboard i18n, pacing projections, and ongoing improvements. Published on the VS Marketplace as [fabervi](https://marketplace.visualstudio.com/publishers/fabervi).
+- **Maintained by** [Vincenzo Fabiano (FaberVi)](https://github.com/FaberVi) — community fork ([grok-build-usage](https://github.com/FaberVi/grok-build-usage)), pool analytics, Grok Bot weekly meter, dashboard i18n, pacing projections, and ongoing improvements. Published on the VS Marketplace as [fabervi](https://marketplace.visualstudio.com/publishers/fabervi).
 
 ## License
 

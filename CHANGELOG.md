@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
+### Changed
+- Commands are `grokBuildUsage.*` and settings are `grokBuildUsage.*`. Values already saved under `grokbuildSync.*` or `cursorUsage.*` are still read. Command ids `cursor-usage.*` still run the new commands. `grokbuild-sync.*` command ids are no longer registered.
+- Development package name is `grok-build-usage`. GitHub repository is **FaberVi/grok-build-usage**.
+- Visual Studio Marketplace package id is `grok-build-usage` (`build/grok-build-usage-vsm-<version>.vsix`). The previous listing `fabervi.grokbuild-sync-auto` is removed and does not update in place. Open VSX stays `cursor-usage` (`build/grok-build-usage-<version>.vsix`).
+
 ## [1.1.0] - 2026-12-02
 
 ### Changed

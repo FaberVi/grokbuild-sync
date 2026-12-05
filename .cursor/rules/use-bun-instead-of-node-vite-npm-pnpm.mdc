@@ -3,7 +3,7 @@ description: Use Bun for installs, tests, and npm scripts in this VS Code extens
 alwaysApply: true
 ---
 
-# Toolchain: Bun (grokbuild-sync)
+# Toolchain: Bun (grok-build-usage)
 
 This repository is a **VS Code / GrokBuild extension**, not a Bun web app. Use Bun as the package manager and script runner. Do not replace the existing bundler or introduce a Vite/React server.
 

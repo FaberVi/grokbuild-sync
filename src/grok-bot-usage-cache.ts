@@ -1,7 +1,8 @@
 import type * as vscode from "vscode";
 import type { GrokBotUsage } from "./grok-bot-usage";
 
-const CACHE_KEY = "grokbuildSync.grokBotWeeklyCache";
+const CACHE_KEY = "grokBuildUsage.grokBotWeeklyCache";
+const PREVIOUS_CACHE_KEY = "grokbuildSync.grokBotWeeklyCache";
 const LEGACY_CACHE_KEY = "cursorUsage.grokBotWeeklyCache";
 
 export type StoredGrokBotUsage = GrokBotUsage & {
@@ -30,7 +31,7 @@ function parseStored(raw: unknown): StoredGrokBotUsage | null {
 }
 
 export function loadGrokBotUsageCache(memento: vscode.Memento): StoredGrokBotUsage | null {
-  return parseStored(memento.get(CACHE_KEY) ?? memento.get(LEGACY_CACHE_KEY));
+  return parseStored(memento.get(CACHE_KEY) ?? memento.get(PREVIOUS_CACHE_KEY) ?? memento.get(LEGACY_CACHE_KEY));
 }
 
 export function saveGrokBotUsageCache(
